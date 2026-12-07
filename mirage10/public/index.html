@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mirage by Astra — On-screen AI video detection for Android</title>
-<meta name="description" content="Mirage by Astra detects AI-generated video on your Android screen. Semantic reasoning online with MIRAGE X GEMINI. Zero-upload ONNX inference offline with Mirage 1.2.">
+<meta name="description" content="Mirage by Astra detects AI-generated video on your Android screen. Semantic reasoning with MIRAGE X GEMINI, plus Mirage 1.2, our own AI-video detector.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='230' fill='%23111111'/%3E%3Cpath fill='%23FFFFFF' d='M512,320C340.6,320 196.4,420.2 128,512c68.4,91.8 212.6,192 384,192s315.6,-100.2 384,-192C827.6,420.2 683.4,320 512,320zM512,640c-70.7,0 -128,-57.3 -128,-128s57.3,-128 128,-128s128,57.3 128,128S582.7,640 512,640zM512,448c-35.3,0 -64,28.7 -64,64s28.7,64 64,64s64,-28.7 64,-64S547.3,448 512,448z'/%3E%3C/svg%3E">
 <style>
@@ -421,7 +421,6 @@
     </a>
     <nav class="nav" aria-label="Primary">
       <a href="#architecture">Architecture</a>
-      <a href="#demo">50s Demo</a>
       <a href="#film">Film</a>
       <a href="#validation">Validation</a>
       <a href="#pilot">Newsroom Pilot</a>
@@ -438,10 +437,10 @@
       <div class="hero-copy">
         <div class="eyebrow">Mirage 1.2 <b>/</b> Android <b>/</b> by Astra</div>
         <h1>On-screen AI video detection for Android.</h1>
-        <p class="lede">A floating bubble that checks any video on your screen and tells you, in one line, whether it's AI. Online with MIRAGE X GEMINI, or entirely on the phone in Airplane Mode.</p>
+        <p class="lede">A floating bubble that checks the video on your screen and tells you, in one line, whether it's AI. Two engines: MIRAGE X GEMINI and Mirage 1.2, our own detector.</p>
         <div class="hero-cta">
           <a class="pill pill-white" href="#pilot">Request Pilot APK</a>
-          <a class="pill pill-line" href="#film">Watch the film</a>
+          <a class="pill pill-line" href="#validation">See the results</a>
         </div>
       </div>
 
@@ -556,7 +555,7 @@
                           <span class="badge">ON-DEVICE · EXPERIMENTAL</span>
                           <svg class="check" aria-hidden="true"><use href="#check-circle"/></svg>
                         </div>
-                        <div class="mcard-d">Our own detector, trained to tell AI video from real footage. Runs on this phone, so nothing is uploaded. Reports frame-by-frame agreement.</div>
+                        <div class="mcard-d">Our own detector, trained to tell AI video from real footage. Reports frame-by-frame agreement.</div>
                       </button>
                     </div>
                     <div class="learn">
@@ -578,7 +577,7 @@
           </div>
           <div class="seg" id="seg-engine" role="group" aria-label="Engine">
             <button data-engine="gemini" aria-pressed="true">Online</button>
-            <button data-engine="mirage" aria-pressed="false">Airplane Mode</button>
+            <button data-engine="mirage" aria-pressed="false">Mirage 1.2</button>
           </div>
           <div class="seg" id="seg-clip" role="group" aria-label="Clip on screen">
             <button data-clip="ai" aria-pressed="true">AI clip</button>
@@ -599,52 +598,13 @@
     </div>
   </section>
 
-  <!-- ============ DEMO VIDEO ============ -->
-  <section id="demo" class="sec">
-    <div class="wrap">
-      <div class="eyebrow">02 <b>/</b> 50-second demo</div>
-      <h2>Both engines, one clip, in fifty seconds.</h2>
-      <p class="lede">An animated walkthrough rebuilt from the app's screens, not a screen recording: an online scan with MIRAGE X GEMINI, a switch to Mirage 1.2, Airplane Mode on, the same scan offline, and the occlusion heatmap with its verification note.</p>
-
-      <div class="demo">
-        <div class="player">
-          <video id="demo-video" src="assets/mirage_50s_demo.mp4" poster="assets/demo_poster.png" controls playsinline preload="metadata"></video>
-        </div>
-        <div>
-          <ol class="chapters" id="chapters">
-            <li class="chapter" data-start="0" data-end="18"><button>
-              <span class="ts">0:00</span><span class="ct">MIRAGE X GEMINI Online</span>
-              <span class="cd">Bubble tap over a viral clip. Five frames go to Gemini; the overlay names the visual evidence before the verdict.</span>
-              <span class="bar"><i></i></span>
-            </button></li>
-            <li class="chapter" data-start="18" data-end="27"><button>
-              <span class="ts">0:18</span><span class="ct">Switch to Mirage 1.2 + Airplane Mode</span>
-              <span class="cd">Model tab, select the on-device detector, then cut all networks from the quick settings.</span>
-              <span class="bar"><i></i></span>
-            </button></li>
-            <li class="chapter" data-start="27" data-end="39"><button>
-              <span class="ts">0:27</span><span class="ct">Offline Screen Scan</span>
-              <span class="cd">Same bubble, no connection. Mirage 1.2 scores each frame locally and reports how many agree.</span>
-              <span class="bar"><i></i></span>
-            </button></li>
-            <li class="chapter" data-start="39" data-end="50"><button>
-              <span class="ts">0:39</span><span class="ct">On-Phone Occlusion Heatmap &amp; SHA-256 Note</span>
-              <span class="cd">The heatmap hides one area at a time to show where the model looked, then the result is exported as a hashed verification note.</span>
-              <span class="bar"><i></i></span>
-            </button></li>
-          </ol>
-          <div class="demo-meta">mirage_50s_demo.mp4 · 1080 × 1920 · 0:50</div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ============ FILM ============ -->
   <section id="film" class="sec">
     <div class="wrap">
-      <div class="eyebrow">03 <b>/</b> The film</div>
+      <div class="eyebrow">02 <b>/</b> The film</div>
       <h2>What Mirage does for your desk.</h2>
-      <p class="lede">A tip lands at night. One tap gives a verdict. Airplane Mode protects the source, the heatmap shows where it looked, and the result becomes a hashed note for your log.</p>
+      <p class="lede">A tip lands at night. One tap gives a verdict, the heatmap shows where it looked, and the result becomes a hashed note for your log.</p>
       <div class="film">
         <div class="player">
           <video id="film-video" src="assets/mirage_film.mp4" poster="assets/mirage_film_poster.jpg" controls playsinline preload="metadata"></video>
@@ -660,7 +620,7 @@
   <!-- ============ ARCHITECTURE ============ -->
   <section id="architecture" class="sec">
     <div class="wrap">
-      <div class="eyebrow">04 <b>/</b> Architecture</div>
+      <div class="eyebrow">03 <b>/</b> Architecture</div>
       <h2>Two engines behind one bubble.</h2>
       <p class="lede">Both paths start from the same five-frame capture and end in the same overlay. What differs is where the inference runs and what the evidence line can say.</p>
 
@@ -677,13 +637,12 @@
         </div>
         <div class="panel">
           <div class="panel-head"><h3>Mirage 1.2</h3><span class="tag">On-device · Experimental</span></div>
-          <p class="panel-sub">Zero-upload inference. Works in Airplane Mode.</p>
+          <p class="panel-sub">Our own detector. Frame-level scores and a heatmap.</p>
           <ol class="steps">
             <li><span class="n">01</span><span><b>Capture.</b> The same five frames, held in memory on the phone.</span></li>
             <li><span class="n">02</span><span><b>Score locally.</b> An EfficientNet-B0 detector exported to ONNX runs multi-crop inference through <span class="mono">onnxruntime-android</span>.</span></li>
             <li><span class="n">03</span><span><b>Frame agreement.</b> The overlay reports how many of the five frames showed strong AI signals.</span></li>
             <li><span class="n">04</span><span><b>Occlusion heatmap.</b> On request, the phone re-scores frame 3 with one area hidden at a time.</span></li>
-            <li><span class="n">05</span><span><b>Zero bytes uploaded.</b> Frames, scores and the heatmap never leave the device.</span></li>
           </ol>
         </div>
 
@@ -705,7 +664,7 @@
   <!-- ============ VALIDATION ============ -->
   <section id="validation" class="sec">
     <div class="wrap">
-      <div class="eyebrow">05 <b>/</b> Validation</div>
+      <div class="eyebrow">04 <b>/</b> Validation</div>
       <h2>3,595 held-out videos, including where Mirage fails.</h2>
       <p class="lede">Accuracy per source family on videos the models never saw during training (1,297 real and 2,298 AI). Ranges span on-device and cloud checkpoints, with weak categories published upfront.</p>
 
@@ -789,7 +748,7 @@
   <!-- ============ NEWSROOM PILOT ============ -->
   <section id="pilot" class="sec">
     <div class="wrap">
-      <div class="eyebrow">06 <b>/</b> Newsroom pilot</div>
+      <div class="eyebrow">05 <b>/</b> Newsroom pilot</div>
       <h2>Put Mirage on your verification desk.</h2>
       <p class="lede">Fact-check desks, OSINT investigators and journalists can request the pilot APK directly from Astra. Every scan can be exported as a hashed note for Slack, Signal or an editorial log.</p>
 
@@ -809,7 +768,7 @@
 <span class="sig">— Mirage by Astra</span></pre>
           <ul class="facts">
             <li><span class="k">Online engine</span><span class="v">MIRAGE X GEMINI. Five-frame capture, app UI excluded, evidence-first JSON.</span></li>
-            <li><span class="k">Offline engine</span><span class="v">Mirage 1.2. ONNX on <span class="mono">onnxruntime-android</span>, 84.5% held-out accuracy, 3.1% confident-wrong (1.5% real @0.98), occlusion heatmap on the phone.</span></li>
+            <li><span class="k">Mirage 1.2 engine</span><span class="v">Mirage 1.2. ONNX on <span class="mono">onnxruntime-android</span>, 84.5% held-out accuracy, 3.1% confident-wrong (1.5% real @0.98), occlusion heatmap on the phone.</span></li>
             <li><span class="k">Hash</span><span class="v">SHA-256 of the scanned frames, so another desk can confirm they checked the same clip.</span></li>
           </ul>
         </div>
@@ -860,7 +819,7 @@
   /* ---------------- Content ---------------- */
   const ENGINES = {
     gemini: { name: "MIRAGE X GEMINI", net: "Online. Five frames sent for semantic analysis.", ready: "Using MIRAGE X GEMINI · online", delay: 1400 },
-    mirage: { name: "Mirage 1.2", net: "Airplane Mode. Nothing leaves the phone.", ready: "Using Mirage 1.2 · on this phone", delay: 900 }
+    mirage: { name: "Mirage 1.2", net: "Mirage 1.2. Five frames scored by our detector.", ready: "Using Mirage 1.2 · on this phone", delay: 900 }
   };
   const CLIPS = {
     ai: {
@@ -885,7 +844,6 @@
     }
   };
   const ICON_ONLINE = '<span>5G</span><svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="0.5" fill="#fff"/><rect x="5" y="5.5" width="3" height="6.5" rx="0.5" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="0.5" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="0.5" fill="#fff"/></svg>';
-  const ICON_PLANE = '<svg viewBox="0 0 24 24" aria-label="Airplane mode"><path fill="#fff" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>';
   const ICON_BATT = '<svg viewBox="0 0 26 12" aria-hidden="true"><rect x="0.5" y="0.5" width="22" height="11" rx="3" fill="none" stroke="#fff" stroke-opacity="0.6"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.5" fill="#fff"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="#fff" fill-opacity="0.6"/></svg>';
 
   const state = { view: "feed", engine: "gemini", clip: "ai", bubbleOn: true, cardOpen: false, scanning: false };
@@ -912,7 +870,7 @@
     // engine
     $$("#seg-engine button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.engine === state.engine)));
     $$(".mcard").forEach(c => c.setAttribute("aria-checked", String(c.dataset.engine === state.engine)));
-    $("#sb-icons").innerHTML = (state.engine === "mirage" ? ICON_PLANE : ICON_ONLINE) + ICON_BATT;
+    $("#sb-icons").innerHTML = ICON_ONLINE + ICON_BATT;
     $("#ready-sub").textContent = eng.ready;
 
     // clip
@@ -1054,26 +1012,6 @@
     read.textContent = "Area r" + (r + 1) + " c" + (c + 1) + " · hiding it lowers the AI score by " + HEAT[r][c].toFixed(2);
   });
   frame.addEventListener("mouseleave", () => { cell.style.display = "none"; read.textContent = "Hover an area to read its score."; });
-
-  /* ---------------- Demo video chapters ---------------- */
-  const video = $("#demo-video");
-  const chapters = $$(".chapter");
-  chapters.forEach(ch => ch.querySelector("button").addEventListener("click", () => {
-    video.currentTime = Number(ch.dataset.start);
-    const p = video.play(); if (p && p.catch) p.catch(() => {});
-  }));
-  function syncChapters() {
-    const t = video.currentTime;
-    chapters.forEach(ch => {
-      const a = Number(ch.dataset.start), b = Number(ch.dataset.end);
-      const active = t >= a && t < b;
-      ch.classList.toggle("active", active);
-      const pct = t <= a ? 0 : t >= b ? 100 : (t - a) / (b - a) * 100;
-      ch.querySelector(".bar i").style.width = pct + "%";
-    });
-  }
-  ["timeupdate", "seeked", "loadedmetadata"].forEach(ev => video.addEventListener(ev, syncChapters));
-  chapters[0].classList.add("active");
 
   /* ---------------- Pilot form ---------------- */
   $("#pilot-form").addEventListener("submit", e => {
