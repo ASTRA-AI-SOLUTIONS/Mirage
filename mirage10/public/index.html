@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirage by Astra — On-screen AI video detection for Android</title>
+<meta name="description" content="Mirage by Astra detects AI-generated video on your Android screen. Semantic reasoning online with MIRAGE X GEMINI. Zero-upload ONNX inference offline with Mirage 1.2.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='230' fill='%23111111'/%3E%3Cpath fill='%23FFFFFF' d='M512,320C340.6,320 196.4,420.2 128,512c68.4,91.8 212.6,192 384,192s315.6,-100.2 384,-192C827.6,420.2 683.4,320 512,320zM512,640c-70.7,0 -128,-57.3 -128,-128s57.3,-128 128,-128s128,57.3 128,128S582.7,640 512,640zM512,448c-35.3,0 -64,28.7 -64,64s28.7,64 64,64s64,-28.7 64,-64S547.3,448 512,448z'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #000000;
+    --s0: #050505;
+    --s1: #0A0A0A;
+    --s2: #111111;
+    --line-1: #1A1A1A;
+    --line-2: #262626;
+    --line-3: #333333;
+    --t1: #FFFFFF;
+    --t2: #BBBBBB;
+    --t3: #888888;
+    --t4: #666666;
+    --ai: #FF5252;
+    --real: #4CAF50;
+    --real-bg: #0F1D1A;
+    --partial: #FFC107;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+    --android: "Roboto", "Google Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    --wrap: 1160px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); scroll-behavior: smooth; font-variant-numeric: tabular-nums; -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--t2); font-family: var(--sans); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  img, video, canvas { display: block; }
+  ::selection { background: #FFFFFF; color: #000000; }
+  :focus-visible { outline: 1px solid #FFFFFF; outline-offset: 3px; }
+
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 32px; }
+  .mono { font-family: var(--mono); }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* ---------- Logo ---------- */
+  .squircle { width: 36px; height: 36px; flex: none; display: grid; place-items: center; background: #111111; border: 1px solid #222222; border-radius: 14px; }
+  .squircle svg { width: 72%; height: 72%; }
+
+  /* ---------- Top bar ---------- */
+  .topbar { position: sticky; top: 0; z-index: 50; background: rgba(0,0,0,0.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line-1); }
+  .topbar .wrap { height: 64px; display: flex; align-items: center; gap: 32px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-name { color: var(--t1); font-weight: 700; font-size: 16px; letter-spacing: -0.01em; line-height: 1.1; }
+  .brand-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: var(--t3); text-transform: uppercase; line-height: 1.2; }
+  .nav { display: flex; gap: 28px; margin-left: auto; }
+  .nav a { font-size: 13px; color: var(--t3); transition: color .15s; }
+  .nav a:hover { color: var(--t1); }
+  .pill { display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 16px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; transition: background .15s, border-color .15s, color .15s; }
+  .pill-white { background: #FFFFFF; color: #000000; }
+  .pill-white:hover { background: #BBBBBB; }
+  .pill-line { border: 1px solid var(--line-2); color: var(--t1); }
+  .pill-line:hover { border-color: #FFFFFF; }
+
+  /* ---------- Section scaffolding ---------- */
+  section { border-top: 1px solid var(--line-1); }
+  .sec { padding: 112px 0; }
+  .eyebrow { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--t4); margin-bottom: 20px; }
+  .eyebrow b { color: var(--t3); font-weight: 400; }
+  h1, h2, h3 { color: var(--t1); font-weight: 600; letter-spacing: -0.02em; }
+  h2 { font-size: 36px; line-height: 1.15; max-width: 760px; }
+  .lede { margin-top: 16px; max-width: 640px; color: var(--t3); font-size: 16px; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 72px 0 0; border-top: 0; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 376px; gap: 72px; align-items: center; }
+  .hero h1 { font-size: 48px; line-height: 1.06; letter-spacing: -0.03em; max-width: 560px; font-weight: 600; }
+  .hero .lede { font-size: 17px; max-width: 520px; color: var(--t2); margin-top: 24px; }
+  .hero-cta { display: flex; gap: 12px; margin-top: 36px; }
+  .hero-grid > * { min-width: 0; }
+  .hero-copy { align-self: start; padding-top: 112px; }
+  .hero-stage { display: flex; flex-direction: column; align-items: center; }
+  .stage-eyebrow { width: min(360px, 100%); margin-bottom: 16px; }
+  .stage-ctl { width: min(360px, 100%); margin-top: 20px; display: grid; gap: 8px; }
+  .stage-ctl .seg { display: flex; width: 100%; }
+  .stage-ctl .seg button { flex: 1 1 0; padding: 0 10px; }
+  .stage-note { margin-top: 6px; font-size: 12px; color: var(--t4); text-align: center; }
+  .hero-cta .pill { height: 44px; padding: 0 22px; font-size: 14px; }
+  .stats { margin-top: 80px; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line-1); }
+  .stat { padding: 28px 24px 32px 0; }
+  .stat + .stat { padding-left: 24px; border-left: 1px solid var(--line-1); }
+  .stat-v { color: var(--t1); font-size: 32px; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .stat-l { margin-top: 8px; font-size: 13px; color: var(--t3); }
+  .stat-l .mono { font-size: 11px; color: var(--t4); }
+
+  /* ---------- Inspector ---------- */
+  .inspector { margin-top: 64px; display: grid; grid-template-columns: 400px 1fr; gap: 72px; align-items: start; }
+  .stage { display: flex; justify-content: center; position: sticky; top: 96px; }
+  .ctl-group + .ctl-group { margin-top: 40px; }
+  .ctl-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--t4); margin-bottom: 12px; }
+  .views { display: grid; gap: 8px; }
+  .view-btn { display: grid; grid-template-columns: 36px 1fr; gap: 0 12px; text-align: left; padding: 18px 20px; border: 1px solid var(--line-1); border-radius: 24px; background: var(--s0); transition: border-color .15s, background .15s; }
+  .view-btn:hover { border-color: var(--line-2); }
+  .view-btn[aria-pressed="true"] { background: var(--s2); border-color: var(--line-3); }
+  .view-btn .idx { font-family: var(--mono); font-size: 12px; color: var(--t4); padding-top: 2px; }
+  .view-btn .vt { color: var(--t1); font-weight: 600; font-size: 15px; }
+  .view-btn .vd { grid-column: 2; font-size: 13px; color: var(--t3); margin-top: 4px; }
+  .view-btn .vs { grid-column: 2; font-family: var(--mono); font-size: 11px; color: var(--t4); margin-top: 10px; }
+  .seg { display: inline-grid; grid-auto-flow: column; border: 1px solid var(--line-2); border-radius: 999px; padding: 3px; gap: 2px; }
+  .seg button { height: 32px; padding: 0 16px; border-radius: 999px; font-size: 13px; color: var(--t3); transition: color .15s, background .15s; }
+  .seg button:hover { color: var(--t1); }
+  .seg button[aria-pressed="true"] { background: #FFFFFF; color: #000000; font-weight: 600; }
+  .ctl-note { margin-top: 12px; font-size: 13px; color: var(--t4); max-width: 520px; }
+  .readout { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line-1); }
+  .readout dl { display: grid; grid-template-columns: 120px 1fr; gap: 10px 16px; font-size: 13px; }
+  .readout dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--t4); padding-top: 2px; }
+  .readout dd { color: var(--t2); }
+
+  /* ---------- Device ---------- */
+  .device { width: 360px; height: 760px; border-radius: 48px; padding: 8px; background: #0A0A0A; border: 1px solid var(--line-2); flex: none; }
+  .screen { position: relative; width: 100%; height: 100%; border-radius: 40px; overflow: hidden; background: #000000; font-family: var(--android); color: #FFFFFF; }
+  .statusbar { position: absolute; z-index: 20; top: 0; left: 0; right: 0; height: 36px; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 500; color: #FFFFFF; pointer-events: none; }
+  .statusbar .icons { display: flex; align-items: center; gap: 6px; font-size: 11px; }
+  .statusbar svg { height: 12px; width: auto; }
+  .gesture { position: absolute; z-index: 20; bottom: 8px; left: 50%; transform: translateX(-50%); width: 108px; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.7); pointer-events: none; }
+  .pane { position: absolute; inset: 0; display: none; }
+  .pane.on { display: block; }
+
+  /* In-feed */
+  .feed-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .feed-shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.35) 0, rgba(0,0,0,0) 14%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.72) 100%); pointer-events: none; }
+  .feed-cap { position: absolute; left: 18px; right: 70px; bottom: 34px; font-size: 13px; line-height: 1.45; }
+  .feed-cap .h { color: #FFFFFF; font-weight: 500; }
+  .feed-cap .s { color: rgba(255,255,255,0.73); font-size: 12px; margin-top: 2px; }
+  .bubble { position: absolute; z-index: 6; right: 10px; top: 268px; width: 52px; height: 52px; border-radius: 50%; background: rgba(26,26,26,0.78); border: 2px solid rgba(255,255,255,0.20); display: grid; place-items: center; transition: opacity .2s; }
+  .bubble svg.eye { width: 30px; height: 30px; }
+  .bubble .ring { position: absolute; inset: -2px; width: 52px; height: 52px; opacity: 0; transition: opacity .2s; }
+  .bubble.scanning .ring { opacity: 1; animation: rot 0.9s linear infinite; }
+  .bubble.hidden { opacity: 0; pointer-events: none; }
+  .bubble { transition: opacity .2s, transform .15s; }
+  .bubble.tap { transform: scale(0.88); }
+  .bubble::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.6); opacity: 0; pointer-events: none; }
+  .bubble.tap::after { animation: ripple .55s ease-out; }
+  @keyframes ripple { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.9); } }
+  @keyframes rot { to { transform: rotate(360deg); } }
+  .rcard { position: absolute; z-index: 5; left: 16px; right: 16px; top: 334px; padding: 20px; border-radius: 24px; background: rgba(34,34,34,0.90); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: opacity .2s, transform .2s; }
+  .rcard.closed { opacity: 0; transform: translateY(6px); pointer-events: none; }
+  .rcard-top { display: flex; align-items: center; justify-content: space-between; }
+  .rcard-brand { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: rgba(255,255,255,0.53); }
+  .rcard-x { width: 28px; height: 28px; margin: -6px -6px -6px 0; display: grid; place-items: center; border-radius: 50%; }
+  .rcard-x:hover { background: rgba(255,255,255,0.08); }
+  .rcard-verdict { margin-top: 6px; font-size: 22px; font-weight: 700; line-height: 1.25; }
+  .rcard-ev { margin-top: 6px; font-size: 14px; line-height: 1.45; color: rgba(255,255,255,0.73); }
+  .rcard-model { margin-top: 8px; font-size: 11px; letter-spacing: 0.02em; color: rgba(255,255,255,0.40); }
+  .rcard-fb { margin-top: 14px; display: flex; align-items: center; gap: 8px; min-height: 30px; }
+  .rcard-fb .q { font-size: 12px; color: rgba(255,255,255,0.53); margin-right: auto; }
+  .fb-pill { height: 30px; padding: 0 14px; border-radius: 6px; background: rgba(255,255,255,0.13); font-size: 12px; color: #FFFFFF; }
+  .fb-pill:hover { background: rgba(255,255,255,0.20); }
+
+  /* App shell */
+  .app { position: absolute; inset: 0; padding-top: 40px; display: flex; flex-direction: column; background: #000000; }
+  .app-head { display: flex; align-items: center; gap: 12px; padding: 10px 20px 0; }
+  .app-head .squircle { width: 44px; height: 44px; border-radius: 14px; }
+  .app-title { font-size: 20px; font-weight: 700; line-height: 1.1; }
+  .app-sub { font-size: 11px; letter-spacing: 0.1em; color: #888888; margin-top: 2px; }
+  .app-tabs { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 14px; border-bottom: 1px solid #111111; }
+  .app-tab { position: relative; height: 44px; font-size: 13px; color: #888888; }
+  .app-tab[aria-selected="true"] { color: #FFFFFF; font-weight: 600; }
+  .app-tab[aria-selected="true"]::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px; background: #FFFFFF; border-radius: 1px; }
+  .app-tab[disabled] { cursor: default; }
+  .app-body { flex: 1; overflow-y: auto; padding: 18px 16px 28px; scrollbar-width: none; }
+  .app-body::-webkit-scrollbar { display: none; }
+  .app-sec { font-size: 11px; letter-spacing: 0.1em; color: #888888; margin: 22px 4px 10px; }
+
+  .acard { background: #0A0A0A; border: 1px solid #1A1A1A; border-radius: 28px; padding: 18px; }
+  .acard + .acard { margin-top: 10px; }
+  .ready { display: flex; align-items: center; gap: 14px; }
+  .shield { width: 44px; height: 44px; flex: none; border-radius: 50%; background: #0F1D1A; display: grid; place-items: center; }
+  .shield svg { width: 22px; height: 22px; }
+  .ready .t { font-size: 15px; font-weight: 600; }
+  .ready .s { font-size: 12px; color: #888888; margin-top: 2px; }
+  .row { display: flex; align-items: center; gap: 12px; padding: 14px 18px; }
+  .row + .row { border-top: 1px solid #1A1A1A; }
+  .row .t { font-size: 14px; color: #FFFFFF; }
+  .row .s { font-size: 12px; color: #888888; margin-top: 1px; }
+  .row .grow { flex: 1; }
+  .settings { padding: 0; }
+  .switch { position: relative; width: 44px; height: 26px; flex: none; border-radius: 13px; background: #262626; transition: background .15s; }
+  .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #888888; transition: transform .15s, background .15s; }
+  .switch[aria-checked="true"] { background: #FFFFFF; }
+  .switch[aria-checked="true"]::after { transform: translateX(18px); background: #000000; }
+
+  .mres { background: #0A0A0A; border: 1px solid #1A1A1A; border-radius: 24px; padding: 20px; }
+  .mres-label { font-size: 11px; letter-spacing: 0.1em; color: #888888; }
+  .mres-verdict { margin-top: 6px; font-size: 26px; font-weight: 700; color: var(--ai); line-height: 1.2; }
+  .mres-reason { margin-top: 8px; font-size: 14px; color: #BBBBBB; line-height: 1.45; }
+  .mres-meta { margin-top: 10px; font-family: var(--mono); font-size: 11px; color: #666666; }
+  .mres-actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .obtn { height: 34px; padding: 0 14px; border: 1px solid #262626; border-radius: 999px; font-size: 12px; color: #FFFFFF; transition: border-color .15s, background .15s; }
+  .obtn:hover { border-color: #333333; background: #111111; }
+  .obtn[aria-expanded="true"] { background: #FFFFFF; color: #000000; border-color: #FFFFFF; }
+  .heat { margin-top: 16px; display: none; }
+  .heat.on { display: block; }
+  .heat-frame { position: relative; aspect-ratio: 1 / 1; border-radius: 16px; overflow: hidden; border: 1px solid #1A1A1A; cursor: crosshair; }
+  .heat-frame img { width: 100%; height: 100%; object-fit: cover; }
+  .heat-frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: auto; mix-blend-mode: normal; }
+  .heat-cell { position: absolute; border: 1px solid rgba(255,255,255,0.85); pointer-events: none; display: none; }
+  .heat-read { margin-top: 8px; font-family: var(--mono); font-size: 11px; color: #888888; min-height: 16px; }
+  .heat-cap { margin-top: 8px; font-size: 12px; line-height: 1.5; color: #888888; }
+
+  .mhead { display: flex; align-items: center; gap: 12px; margin: 4px 4px 14px; }
+  .mhead svg { width: 18px; height: 18px; }
+  .mhead span { font-size: 17px; font-weight: 700; }
+  .mcard { display: block; width: 100%; text-align: left; background: #0A0A0A; border: 1px solid #1A1A1A; border-radius: 28px; padding: 18px 18px 20px; transition: background .15s, border-color .15s; }
+  .mcard + .mcard { margin-top: 10px; }
+  .mcard[aria-checked="true"] { background: #111111; border-color: #333333; }
+  .mcard-top { display: flex; align-items: center; gap: 10px; }
+  .mcard-name { font-size: 16px; font-weight: 700; color: #FFFFFF; white-space: nowrap; }
+  .badge { font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em; color: #888888; background: #1A1A1A; border-radius: 6px; padding: 5px 7px; white-space: nowrap; }
+  .mcard .check { margin-left: auto; width: 18px; height: 18px; flex: none; visibility: hidden; }
+  .mcard[aria-checked="true"] .check { visibility: visible; }
+  .mcard-d { margin-top: 10px; font-size: 13px; line-height: 1.5; color: #BBBBBB; }
+  .learn { margin-top: 18px; background: #0A0A0A; border: 1px solid #1A1A1A; border-radius: 28px; padding: 18px 18px 20px; }
+  .learn .t { font-size: 16px; font-weight: 700; }
+  .learn .d { margin-top: 10px; font-size: 13px; line-height: 1.5; color: #BBBBBB; }
+
+  /* ---------- Demo video ---------- */
+  .demo { margin-top: 64px; display: grid; grid-template-columns: 380px 1fr; gap: 72px; align-items: start; }
+  .player { border: 1px solid var(--line-2); border-radius: 28px; overflow: hidden; background: #050505; }
+  #demo-video { width: 100%; aspect-ratio: 9 / 16; background: #000000; }
+  .chapters { list-style: none; border-top: 1px solid var(--line-1); }
+  .chapter { border-bottom: 1px solid var(--line-1); }
+  .chapter button { width: 100%; display: grid; grid-template-columns: 72px 1fr; column-gap: 16px; text-align: left; padding: 24px 0; }
+  .chapter .ts { font-family: var(--mono); font-size: 13px; color: var(--t4); padding-top: 1px; transition: color .15s; }
+  .chapter .ct { color: var(--t2); font-size: 17px; font-weight: 500; transition: color .15s; }
+  .chapter .cd { grid-column: 2; margin-top: 6px; font-size: 14px; color: var(--t4); }
+  .chapter .bar { grid-column: 2; margin-top: 16px; height: 1px; background: var(--line-2); position: relative; visibility: hidden; }
+  .chapter.active .bar { visibility: visible; }
+  .chapter .bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #FFFFFF; }
+  .chapter button:hover .ct { color: var(--t1); }
+  .chapter.active .ts, .chapter.active .ct { color: var(--t1); }
+  .chapter.active .cd { color: var(--t3); }
+  .demo-meta { margin-top: 28px; font-family: var(--mono); font-size: 11px; color: var(--t4); letter-spacing: 0.04em; }
+
+  /* ---------- Film ---------- */
+  .film { margin-top: 64px; }
+  .film .player { border-radius: 28px; }
+  #film-video { width: 100%; aspect-ratio: 16 / 9; background: #000000; }
+  .film-meta { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--t4); letter-spacing: 0.04em; }
+
+  /* ---------- Architecture ---------- */
+  .arch { margin-top: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .panel { background: var(--s1); border: 1px solid var(--line-1); border-radius: 28px; padding: 32px; }
+  .panel-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .panel-head h3 { font-size: 20px; }
+  .tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; color: var(--t3); background: var(--line-1); border-radius: 6px; padding: 4px 8px; text-transform: uppercase; }
+  .panel-sub { margin-top: 10px; color: var(--t3); font-size: 14px; }
+  .steps { list-style: none; margin-top: 24px; border-top: 1px solid var(--line-1); }
+  .steps li { display: grid; grid-template-columns: 40px 1fr; padding: 16px 0; border-bottom: 1px solid var(--line-1); font-size: 14px; }
+  .steps li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .steps .n { font-family: var(--mono); font-size: 12px; color: var(--t4); padding-top: 2px; }
+  .steps b { color: var(--t1); font-weight: 500; }
+  .routing { grid-column: 1 / -1; display: grid; grid-template-columns: 280px 1fr; gap: 48px; }
+  .routes { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line-1); border-radius: 20px; overflow: hidden; }
+  .route { padding: 24px; }
+  .route + .route { border-left: 1px solid var(--line-1); }
+  .route .v { font-size: 20px; font-weight: 700; }
+  .route .r { margin-top: 8px; font-size: 13px; color: var(--t3); }
+  .route .m { margin-top: 16px; font-family: var(--mono); font-size: 11px; color: var(--t4); }
+
+  /* ---------- Validation ---------- */
+  .vsum { margin-top: 64px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--line-1); border-radius: 24px; overflow: hidden; }
+  .vsum > div { padding: 22px 24px; }
+  .vsum > div + div { border-left: 1px solid var(--line-1); }
+  .vsum .k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--t4); }
+  .vsum .v { margin-top: 6px; color: var(--t1); font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .vsum .v small { font-size: 13px; color: var(--t3); font-weight: 400; }
+  .table-wrap { margin-top: 16px; border: 1px solid var(--line-1); border-radius: 24px; overflow-x: auto; background: var(--s0); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; min-width: 860px; }
+  th { text-align: left; font-family: var(--mono); font-weight: 400; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--t4); padding: 16px 24px; border-bottom: 1px solid var(--line-1); white-space: nowrap; }
+  td { padding: 20px 24px; border-bottom: 1px solid var(--line-1); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:hover td { background: #080808; }
+  td.src b { display: block; color: var(--t1); font-weight: 500; }
+  td.src code { display: block; margin-top: 4px; font-family: var(--mono); font-size: 11px; color: var(--t4); }
+  td.cat { color: var(--t3); font-size: 13px; }
+  td.acc { color: var(--t1); font-family: var(--mono); font-size: 13px; white-space: nowrap; }
+  td.acc small { display: block; margin-top: 4px; font-size: 11px; color: var(--t4); }
+  td.r { text-align: right; }
+  th.r { text-align: right; }
+  .range { margin-top: 10px; width: 160px; height: 2px; background: var(--line-2); position: relative; }
+  .range i { position: absolute; top: -1px; height: 4px; background: #FFFFFF; min-width: 4px; }
+  .range.weak i { background: var(--t3); }
+  .route-ai { color: var(--ai); }
+  .route-partial { color: var(--partial); }
+  .route-real { color: var(--real); }
+  .limit td { background: #070707; }
+  .tfoot { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; font-size: 13px; color: var(--t4); }
+  .tfoot p b { color: var(--t3); font-weight: 500; }
+  .tfoot code { font-family: var(--mono); font-size: 12px; color: var(--t3); }
+
+  /* ---------- Newsroom ---------- */
+  .news { margin-top: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .note-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .note-head h3 { font-size: 18px; }
+  .note { margin-top: 20px; padding: 22px; background: #000000; border: 1px solid var(--line-1); border-radius: 16px; font-family: var(--mono); font-size: 12px; line-height: 1.8; color: var(--t2); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .note .k { color: var(--t4); }
+  .note .ai { color: var(--ai); }
+  .note .sig { color: var(--t3); }
+  .note-copy { height: 32px; padding: 0 14px; font-size: 12px; }
+  .facts { margin-top: 24px; list-style: none; border-top: 1px solid var(--line-1); }
+  .facts li { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line-1); font-size: 13px; }
+  .facts li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .facts .k { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--t4); padding-top: 1px; }
+  .facts .v { color: var(--t2); }
+  form { margin-top: 24px; display: grid; gap: 16px; }
+  .field { display: grid; gap: 8px; }
+  .field label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--t3); }
+  .field input, .field select, .field textarea { width: 100%; background: #000000; border: 1px solid var(--line-2); border-radius: 14px; padding: 12px 14px; font: inherit; font-size: 14px; color: var(--t1); transition: border-color .15s; }
+  .field textarea { resize: vertical; min-height: 88px; }
+  .field select { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888888' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 10px; padding-right: 36px; }
+  .field input::placeholder, .field textarea::placeholder { color: #444444; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: #FFFFFF; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-foot { display: flex; align-items: center; gap: 16px; margin-top: 4px; }
+  .form-foot .pill { height: 44px; padding: 0 22px; font-size: 14px; }
+  .form-status { font-size: 13px; color: var(--t3); }
+
+  /* ---------- Footer ---------- */
+  footer { border-top: 1px solid var(--line-1); padding: 40px 0 56px; }
+  footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  footer .l { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--t3); }
+  footer .l b { color: var(--t1); font-weight: 600; }
+  footer .r { font-family: var(--mono); font-size: 11px; color: var(--t4); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1080px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 56px; }
+    .hero-copy { max-width: 640px; padding-top: 0; }
+    .inspector, .demo { grid-template-columns: 1fr; gap: 48px; }
+    .stage { position: static; }
+    .demo .player { max-width: 380px; }
+    .routing { grid-template-columns: 1fr; gap: 24px; }
+  }
+  @media (max-width: 860px) {
+    .nav { display: none; }
+    .topbar .pill { margin-left: auto; }
+    .hero h1 { font-size: 40px; }
+    h2 { font-size: 28px; }
+    .stats, .vsum { grid-template-columns: 1fr 1fr; }
+    .stat:nth-child(3) { padding-left: 0; border-left: 0; }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--line-1); }
+    .vsum > div:nth-child(3) { border-left: 0; }
+    .vsum > div:nth-child(n+3) { border-top: 1px solid var(--line-1); }
+    .arch, .news, .tfoot { grid-template-columns: 1fr; }
+    .routes { grid-template-columns: 1fr; }
+    .route + .route { border-left: 0; border-top: 1px solid var(--line-1); }
+    .sec { padding: 80px 0; }
+  }
+  .inspector > *, .demo > *, .arch > *, .news > *, .routing > * { min-width: 0; }
+  @media (max-width: 520px) {
+    .wrap { padding: 0 20px; }
+    .seg { display: flex; flex-wrap: wrap; border-radius: 20px; }
+    .seg button { flex: 1 1 auto; }
+    .readout dl { grid-template-columns: 1fr; gap: 2px; }
+    .readout dd { margin-bottom: 10px; }
+    .hero { padding-top: 48px; }
+    .hero h1 { font-size: 34px; }
+    .hero-cta { flex-direction: column; }
+    .device { transform: scale(0.9); transform-origin: top center; margin: 0 -18px -76px; }
+    .form-row { grid-template-columns: 1fr; }
+    .panel { padding: 24px; }
+    .facts li { grid-template-columns: 1fr; gap: 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .bubble.scanning .ring { animation-duration: 3s; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Reusable SVG symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="eye" viewBox="0 0 1024 1024">
+      <path fill="#FFFFFF" d="M512,320C340.6,320 196.4,420.2 128,512c68.4,91.8 212.6,192 384,192s315.6,-100.2 384,-192C827.6,420.2 683.4,320 512,320zM512,640c-70.7,0 -128,-57.3 -128,-128s57.3,-128 128,-128s128,57.3 128,128S582.7,640 512,640zM512,448c-35.3,0 -64,28.7 -64,64s28.7,64 64,64s64,-28.7 64,-64S547.3,448 512,448z"/>
+    </symbol>
+    <symbol id="close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <symbol id="check-circle" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="11" fill="#FFFFFF"/>
+      <path d="M7 12.4l3.2 3.1L17 8.8" stroke="#000000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </symbol>
+    <symbol id="shield" viewBox="0 0 24 24">
+      <path d="M12 2.5l7.5 3v5.6c0 4.7-3.2 8.6-7.5 10.4-4.3-1.8-7.5-5.7-7.5-10.4V5.5l7.5-3z" fill="#4CAF50"/>
+      <path d="M8.6 12.2l2.4 2.4 4.4-4.6" stroke="#0F1D1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </symbol>
+    <symbol id="chip" viewBox="0 0 24 24">
+      <g fill="none" stroke="#888888" stroke-width="1.6">
+        <rect x="6" y="6" width="12" height="12" rx="2"/>
+        <rect x="9.5" y="9.5" width="5" height="5" rx="0.8"/>
+        <path d="M9 2.5V6M12 2.5V6M15 2.5V6M9 18v3.5M12 18v3.5M15 18v3.5M2.5 9H6M2.5 12H6M2.5 15H6M18 9h3.5M18 12h3.5M18 15h3.5" stroke-linecap="round"/>
+      </g>
+    </symbol>
+    <symbol id="chev" viewBox="0 0 24 24">
+      <path d="M9 6l6 6-6 6" stroke="#666666" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Mirage by Astra, home">
+      <span class="squircle"><svg aria-hidden="true"><use href="#eye"/></svg></span>
+      <span>
+        <span class="brand-name" style="display:block">Mirage</span>
+        <span class="brand-tag">Detection Engine</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#architecture">Architecture</a>
+      <a href="#demo">50s Demo</a>
+      <a href="#film">Film</a>
+      <a href="#validation">Validation</a>
+      <a href="#pilot">Newsroom Pilot</a>
+    </nav>
+    <a class="pill pill-white" href="#pilot">Request Pilot APK</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">Mirage 1.2 <b>/</b> Android <b>/</b> by Astra</div>
+        <h1>On-screen AI video detection for Android.</h1>
+        <p class="lede">A floating bubble that checks any video on your screen and tells you, in one line, whether it's AI. Online with MIRAGE X GEMINI, or entirely on the phone in Airplane Mode.</p>
+        <div class="hero-cta">
+          <a class="pill pill-white" href="#pilot">Request Pilot APK</a>
+          <a class="pill pill-line" href="#film">Watch the film</a>
+        </div>
+      </div>
+
+      <div class="hero-stage" id="product">
+        <div class="eyebrow stage-eyebrow">01 <b>/</b> The app</div>
+        <div class="device" aria-label="Mirage Android app preview">
+            <div class="screen" id="screen">
+              <div class="statusbar">
+                <span class="num">15:04</span>
+                <span class="icons" id="sb-icons"></span>
+              </div>
+
+              <!-- View 1: In-feed screen scan -->
+              <div class="pane on" id="pane-feed">
+                <video class="feed-img" id="feed-img" src="assets/mirage_ai_1.webm" poster="assets/mirage_ai_1_poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Clip playing in a social feed"></video>
+                <div class="feed-shade"></div>
+                <div class="feed-cap">
+                  <div class="h" id="feed-handle">@worldnews.desk · Sponsored clip</div>
+                  <div class="s" id="feed-sub">Viral statement circulating on X and WhatsApp</div>
+                </div>
+
+                <button class="bubble" id="bubble" aria-label="Scan this screen with Mirage">
+                  <svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="36 200" stroke-linecap="round"/></svg>
+                  <svg class="eye" aria-hidden="true"><use href="#eye"/></svg>
+                </button>
+
+                <div class="rcard" id="rcard" role="dialog" aria-label="Mirage result">
+                  <div class="rcard-top">
+                    <span class="rcard-brand">MIRAGE</span>
+                    <button class="rcard-x" id="rcard-x" aria-label="Close result"><svg width="16" height="16" aria-hidden="true"><use href="#close"/></svg></button>
+                  </div>
+                  <div class="rcard-verdict" id="rc-verdict">It's AI</div>
+                  <div class="rcard-ev" id="rc-ev"></div>
+                  <div class="rcard-model" id="rc-model"></div>
+                  <div class="rcard-fb" id="rc-fb"></div>
+                </div>
+              </div>
+
+              <!-- Views 2 and 3: app shell -->
+              <div class="pane" id="pane-app">
+                <div class="app">
+                  <div class="app-head">
+                    <span class="squircle"><svg aria-hidden="true"><use href="#eye"/></svg></span>
+                    <div><div class="app-title">Mirage</div><div class="app-sub">DETECTION ENGINE</div></div>
+                  </div>
+                  <div class="app-tabs" role="tablist">
+                    <button class="app-tab" role="tab" data-tab="scanner" aria-selected="true">Scanner</button>
+                    <button class="app-tab" role="tab" disabled aria-selected="false" title="Not part of this preview">History</button>
+                    <button class="app-tab" role="tab" data-tab="model" aria-selected="false">Model</button>
+                    <button class="app-tab" role="tab" disabled aria-selected="false" title="Not part of this preview">Guide</button>
+                  </div>
+
+                  <!-- Scanner tab -->
+                  <div class="app-body" id="tab-scanner">
+                    <div class="acard ready">
+                      <span class="shield"><svg aria-hidden="true"><use href="#shield"/></svg></span>
+                      <div>
+                        <div class="t">Screen scanning ready</div>
+                        <div class="s" id="ready-sub"></div>
+                      </div>
+                    </div>
+
+                    <div class="app-sec">SETTINGS</div>
+                    <div class="acard settings">
+                      <div class="row">
+                        <div class="grow"><div class="t">Floating Bubble</div><div class="s">Tap the eye over any app to scan</div></div>
+                        <button class="switch" id="bubble-switch" role="switch" aria-checked="true" aria-label="Floating Bubble"></button>
+                      </div>
+                      <div class="row">
+                        <div class="grow"><div class="t">Quick Settings Tile</div><div class="s">Scan from the notification shade</div></div>
+                        <svg width="18" height="18" aria-hidden="true"><use href="#chev"/></svg>
+                      </div>
+                    </div>
+
+                    <div class="app-sec">LAST SCAN</div>
+                    <div class="mres">
+                      <div class="mres-verdict">It's AI</div>
+                      <div class="mres-reason">Mirage 1.2 checked 5 frames on this phone — all 5 showed strong AI signals.</div>
+                      <div class="mres-meta">Mirage 1.2 · SHA-256 9f86d081884c…</div>
+                      <div class="mres-actions">
+                        <button class="obtn" data-act="share">Share note</button>
+                        <button class="obtn" data-act="copy">Copy</button>
+                        <button class="obtn" id="heat-btn" aria-expanded="false" aria-controls="heat">Show what it looked at</button>
+                      </div>
+                      <div class="heat" id="heat">
+                        <div class="heat-frame" id="heat-frame">
+                          <img src="assets/frame_diplomat_ai.png" alt="Frame 3 of the scanned clip">
+                          <canvas id="heat-canvas" width="7" height="7"></canvas>
+                          <div class="heat-cell" id="heat-cell"></div>
+                        </div>
+                        <div class="heat-read" id="heat-read">Hover an area to read its score.</div>
+                        <p class="heat-cap">Red marks the areas of frame 3 that raised the AI score most. Tested on this phone by hiding one area at a time. It shows where Mirage 1.2 looked, not why.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Model tab -->
+                  <div class="app-body" id="tab-model" hidden>
+                    <div class="mhead"><svg aria-hidden="true"><use href="#chip"/></svg><span>Detection Model</span></div>
+                    <div role="radiogroup" aria-label="Detection Model">
+                      <button class="mcard" role="radio" data-engine="gemini" aria-checked="true">
+                        <div class="mcard-top">
+                          <span class="mcard-name">MIRAGE X GEMINI</span>
+                          <span class="badge">ONLINE</span>
+                          <svg class="check" aria-hidden="true"><use href="#check-circle"/></svg>
+                        </div>
+                        <div class="mcard-d">Google's general-purpose vision model. Runs online and explains its answer.</div>
+                      </button>
+                      <button class="mcard" role="radio" data-engine="mirage" aria-checked="false">
+                        <div class="mcard-top">
+                          <span class="mcard-name">Mirage 1.2</span>
+                          <span class="badge">ON-DEVICE · EXPERIMENTAL</span>
+                          <svg class="check" aria-hidden="true"><use href="#check-circle"/></svg>
+                        </div>
+                        <div class="mcard-d">Our own detector, trained to tell AI video from real footage. Runs on this phone, so nothing is uploaded. Reports frame-by-frame agreement.</div>
+                      </button>
+                    </div>
+                    <div class="learn">
+                      <div class="t">Help Mirage learn</div>
+                      <div class="d">After a scan, tell Mirage what the clip really was. Your answers and the scanned frames are used to make the next version of Mirage more accurate.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="gesture"></div>
+            </div>
+          </div>
+        <div class="stage-ctl">
+          <div class="seg" id="seg-view" role="group" aria-label="Screen">
+            <button data-view="feed" aria-pressed="true">Overlay</button>
+            <button data-view="scanner" aria-pressed="false">Scanner</button>
+            <button data-view="model" aria-pressed="false">Model</button>
+          </div>
+          <div class="seg" id="seg-engine" role="group" aria-label="Engine">
+            <button data-engine="gemini" aria-pressed="true">Online</button>
+            <button data-engine="mirage" aria-pressed="false">Airplane Mode</button>
+          </div>
+          <div class="seg" id="seg-clip" role="group" aria-label="Clip on screen">
+            <button data-clip="ai" aria-pressed="true">AI clip</button>
+            <button data-clip="real" aria-pressed="false">Real clip</button>
+          </div>
+          <p class="stage-note">Interface preview. Clips: an AI-generated portrait and a real phone video.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="stats" role="list">
+        <div class="stat" role="listitem"><div class="stat-v">3,595</div><div class="stat-l">held-out test videos</div></div>
+        <div class="stat" role="listitem"><div class="stat-v">84.5%</div><div class="stat-l">on-phone accuracy (b0_r7)</div></div>
+        <div class="stat" role="listitem"><div class="stat-v">89.2%</div><div class="stat-l">cloud model accuracy (DINOv2-B)</div></div>
+        <div class="stat" role="listitem"><div class="stat-v">3.1%</div><div class="stat-l">on-phone confident-wrong</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DEMO VIDEO ============ -->
+  <section id="demo" class="sec">
+    <div class="wrap">
+      <div class="eyebrow">02 <b>/</b> 50-second demo</div>
+      <h2>Both engines, one clip, in fifty seconds.</h2>
+      <p class="lede">An animated walkthrough rebuilt from the app's screens, not a screen recording: an online scan with MIRAGE X GEMINI, a switch to Mirage 1.2, Airplane Mode on, the same scan offline, and the occlusion heatmap with its verification note.</p>
+
+      <div class="demo">
+        <div class="player">
+          <video id="demo-video" src="assets/mirage_50s_demo.mp4" poster="assets/demo_poster.png" controls playsinline preload="metadata"></video>
+        </div>
+        <div>
+          <ol class="chapters" id="chapters">
+            <li class="chapter" data-start="0" data-end="18"><button>
+              <span class="ts">0:00</span><span class="ct">MIRAGE X GEMINI Online</span>
+              <span class="cd">Bubble tap over a viral clip. Five frames go to Gemini; the overlay names the visual evidence before the verdict.</span>
+              <span class="bar"><i></i></span>
+            </button></li>
+            <li class="chapter" data-start="18" data-end="27"><button>
+              <span class="ts">0:18</span><span class="ct">Switch to Mirage 1.2 + Airplane Mode</span>
+              <span class="cd">Model tab, select the on-device detector, then cut all networks from the quick settings.</span>
+              <span class="bar"><i></i></span>
+            </button></li>
+            <li class="chapter" data-start="27" data-end="39"><button>
+              <span class="ts">0:27</span><span class="ct">Offline Screen Scan</span>
+              <span class="cd">Same bubble, no connection. Mirage 1.2 scores each frame locally and reports how many agree.</span>
+              <span class="bar"><i></i></span>
+            </button></li>
+            <li class="chapter" data-start="39" data-end="50"><button>
+              <span class="ts">0:39</span><span class="ct">On-Phone Occlusion Heatmap &amp; SHA-256 Note</span>
+              <span class="cd">The heatmap hides one area at a time to show where the model looked, then the result is exported as a hashed verification note.</span>
+              <span class="bar"><i></i></span>
+            </button></li>
+          </ol>
+          <div class="demo-meta">mirage_50s_demo.mp4 · 1080 × 1920 · 0:50</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FILM ============ -->
+  <section id="film" class="sec">
+    <div class="wrap">
+      <div class="eyebrow">03 <b>/</b> The film</div>
+      <h2>What Mirage does for your desk.</h2>
+      <p class="lede">A tip lands at night. One tap gives a verdict. Airplane Mode protects the source, the heatmap shows where it looked, and the result becomes a hashed note for your log.</p>
+      <div class="film">
+        <div class="player">
+          <video id="film-video" src="assets/mirage_film.mp4" poster="assets/mirage_film_poster.jpg" controls playsinline preload="metadata"></video>
+        </div>
+        <div class="film-meta">
+          <span>mirage_film.mp4 · 1920 × 1080 · narrated</span>
+          <span>Illustrative footage. App interface recreated.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ARCHITECTURE ============ -->
+  <section id="architecture" class="sec">
+    <div class="wrap">
+      <div class="eyebrow">04 <b>/</b> Architecture</div>
+      <h2>Two engines behind one bubble.</h2>
+      <p class="lede">Both paths start from the same five-frame capture and end in the same overlay. What differs is where the inference runs and what the evidence line can say.</p>
+
+      <div class="arch">
+        <div class="panel">
+          <div class="panel-head"><h3>MIRAGE X GEMINI</h3><span class="tag">Online</span></div>
+          <p class="panel-sub">Semantic reasoning. Best when you need to know why.</p>
+          <ol class="steps">
+            <li><span class="n">01</span><span><b>Capture.</b> The bubble grabs five frames, 400 ms apart, from whatever app is on screen.</span></li>
+            <li><span class="n">02</span><span><b>Strip the chrome.</b> Like buttons, captions and app UI are excluded so only the video is judged.</span></li>
+            <li><span class="n">03</span><span><b>Evidence first.</b> Gemini returns schema-enforced JSON that names the visual anomaly before it commits to a verdict.</span></li>
+            <li><span class="n">04</span><span><b>Overlay.</b> One verdict, one sentence of evidence, and a feedback row. No score is displayed.</span></li>
+          </ol>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Mirage 1.2</h3><span class="tag">On-device · Experimental</span></div>
+          <p class="panel-sub">Zero-upload inference. Works in Airplane Mode.</p>
+          <ol class="steps">
+            <li><span class="n">01</span><span><b>Capture.</b> The same five frames, held in memory on the phone.</span></li>
+            <li><span class="n">02</span><span><b>Score locally.</b> An EfficientNet-B0 detector exported to ONNX runs multi-crop inference through <span class="mono">onnxruntime-android</span>.</span></li>
+            <li><span class="n">03</span><span><b>Frame agreement.</b> The overlay reports how many of the five frames showed strong AI signals.</span></li>
+            <li><span class="n">04</span><span><b>Occlusion heatmap.</b> On request, the phone re-scores frame 3 with one area hidden at a time.</span></li>
+            <li><span class="n">05</span><span><b>Zero bytes uploaded.</b> Frames, scores and the heatmap never leave the device.</span></li>
+          </ol>
+        </div>
+
+        <div class="panel routing">
+          <div>
+            <div class="panel-head"><h3>Verdict routing</h3></div>
+            <p class="panel-sub">Mirage only says "It's AI" when the score clears a strict threshold. Anything ambiguous is routed to Partial AI instead of being forced into a binary answer.</p>
+          </div>
+          <div class="routes">
+            <div class="route"><div class="v route-ai">It's AI</div><div class="r">Score at or above the confident threshold.</div><div class="m">threshold 0.98 · 1.5% real false-AI (3.1% confident-wrong)</div></div>
+            <div class="route"><div class="v route-partial">Partial AI</div><div class="r">Frames disagree, or the clip is heavily re-compressed.</div><div class="m">routes, never guesses</div></div>
+            <div class="route"><div class="v route-real">It's not AI</div><div class="r">Frames consistently read as camera footage.</div><div class="m">shield shown on #0F1D1A</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VALIDATION ============ -->
+  <section id="validation" class="sec">
+    <div class="wrap">
+      <div class="eyebrow">05 <b>/</b> Validation</div>
+      <h2>3,595 held-out videos, including where Mirage fails.</h2>
+      <p class="lede">Accuracy per source family on videos the models never saw during training (1,297 real and 2,298 AI). Ranges span on-device and cloud checkpoints, with weak categories published upfront.</p>
+
+      <div class="vsum">
+        <div><div class="k">Held-out videos</div><div class="v">3,595 <small>1,297 real · 2,298 AI</small></div></div>
+        <div><div class="k">On-phone accuracy</div><div class="v">84.5%</div></div>
+        <div><div class="k">Cloud accuracy</div><div class="v">89.2%</div></div>
+        <div><div class="k">On-phone confident-wrong</div><div class="v">3.1% <small>1.5% real @0.98</small></div></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Source family</th>
+              <th>Type</th>
+              <th>Held-out accuracy</th>
+              <th class="r">Routed to</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="src"><b>Real social clips</b><code>real_social_test · 97 clips</code></td>
+              <td class="cat">Authentic social video</td>
+              <td class="acc">98% on-phone<small>99% cloud · 0/97 flagged AI @0.98</small><div class="range"><i style="left:95.00%;width:2.50%"></i></div></td>
+              <td class="r route-real">It's not AI</td>
+            </tr>
+            <tr>
+              <td class="src"><b>Real news &amp; sports Shorts</b><code>real_ytnews_test · 100 clips</code></td>
+              <td class="cat">Authentic broadcast &amp; sports footage</td>
+              <td class="acc">89% on-phone<small>78% cloud · 0/100 flagged AI @0.98</small><div class="range"><i style="left:45.00%;width:27.50%"></i></div></td>
+              <td class="r route-real">It's not AI</td>
+            </tr>
+            <tr>
+              <td class="src"><b>Real YouTube &amp; web footage</b><code>real_youtub · real_rareac</code></td>
+              <td class="cat">Authentic camera capture</td>
+              <td class="acc">81% – 88% on-phone<small>85% – 91% cloud</small><div class="range"><i style="left:52.50%;width:25.00%"></i></div></td>
+              <td class="r route-real">It's not AI</td>
+            </tr>
+            <tr>
+              <td class="src"><b>AI YouTube Shorts</b><code>ai_ytshorts_test · 112 clips</code></td>
+              <td class="cat">Synthetic short-form video</td>
+              <td class="acc">82% on-phone<small>90% cloud</small><div class="range"><i style="left:55.00%;width:20.00%"></i></div></td>
+              <td class="r route-ai">It's AI</td>
+            </tr>
+            <tr>
+              <td class="src"><b>AI portraits &amp; talking heads</b><code>ai_portrait</code></td>
+              <td class="cat">Face and speech synthesis</td>
+              <td class="acc">84% on-phone<small>79% cloud</small><div class="range"><i style="left:47.50%;width:12.50%"></i></div></td>
+              <td class="r route-ai">It's AI</td>
+            </tr>
+            <tr>
+              <td class="src"><b>Genre-matched AI vs. real Shorts</b><code>ai_search_test · real_search_test</code></td>
+              <td class="cat">Matched-genre realism test</td>
+              <td class="acc">77% AI / 86% real<small>cloud model · round 12 training next</small><div class="range"><i style="left:42.50%;width:22.50%"></i></div></td>
+              <td class="r route-partial">Partial AI</td>
+            </tr>
+            <tr class="limit">
+              <td class="src"><b>Multi-hop AI social re-uploads</b><code>ai_social_test · 101 clips · known limitation</code></td>
+              <td class="cat">Heavily re-compressed across platforms</td>
+              <td class="acc">69% on-phone<small>74% cloud · 79% in r11 R&amp;D</small><div class="range weak"><i style="left:22.50%;width:12.50%"></i></div></td>
+              <td class="r route-partial">Partial AI</td>
+            </tr>
+            <tr class="limit">
+              <td class="src"><b>Stylized real stock footage</b><code>real_pexels · known limitation</code></td>
+              <td class="cat">Color-graded &amp; heavily processed real clips</td>
+              <td class="acc">64% on-phone<small>67% cloud</small><div class="range weak"><i style="left:10.00%;width:7.50%"></i></div></td>
+              <td class="r route-partial">Partial AI</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tfoot">
+        <p><b>Checkpoints.</b> Held-out test metrics cover <code>b0_r7</code> (16 MB EfficientNet-B0 ONNX shipped in Mirage 1.2 on-device; 20 of 1,297 real clips — 1.5% — score &ge;0.98) and <code>dinov2_b_reg_r10hr</code> (344 MB DINOv2 ViT-B cloud model; 4.6% confident-wrong, 55 of 1,297 real clips &ge;0.98, 78 of 2,298 AI clips &le;0.1; 4 of 162 on <code>real_search_test</code> &ge;0.98). Round 12 (<code>dinov2_b_reg_r12hr</code>) on expanded genre-matched clips is actively in progress and will update the model soon. Range bars run from 60% to 100%.</p>
+        <p><b>Reading the table.</b> Accuracy is per video on the correct class. MIRAGE X GEMINI is a general-purpose online model and is not part of this matrix. Treat every verdict as a triage signal, never as standalone proof.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEWSROOM PILOT ============ -->
+  <section id="pilot" class="sec">
+    <div class="wrap">
+      <div class="eyebrow">06 <b>/</b> Newsroom pilot</div>
+      <h2>Put Mirage on your verification desk.</h2>
+      <p class="lede">Fact-check desks, OSINT investigators and journalists can request the pilot APK directly from Astra. Every scan can be exported as a hashed note for Slack, Signal or an editorial log.</p>
+
+      <div class="news">
+        <div class="panel">
+          <div class="note-head">
+            <h3>Mirage Verification Note</h3>
+            <button class="pill pill-line note-copy" id="note-copy">Copy note</button>
+          </div>
+<pre class="note" id="note"><span class="k">Mirage Verification Note</span>
+<span class="k">Verdict:  </span><span class="ai">It's AI</span>
+<span class="k">Evidence: </span>Mirage 1.2 checked 5 frames on this phone — all 5 showed strong AI signals.
+<span class="k">Source:   </span>Screen scan
+<span class="k">SHA-256:  </span>9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
+<span class="k">Model:    </span>Mirage 1.2 · on-device · 2026-12-07 14:20 IST
+<span class="k">Note:     </span>Automated signal for editorial triage, not standalone proof.
+<span class="sig">— Mirage by Astra</span></pre>
+          <ul class="facts">
+            <li><span class="k">Online engine</span><span class="v">MIRAGE X GEMINI. Five-frame capture, app UI excluded, evidence-first JSON.</span></li>
+            <li><span class="k">Offline engine</span><span class="v">Mirage 1.2. ONNX on <span class="mono">onnxruntime-android</span>, 84.5% held-out accuracy, 3.1% confident-wrong (1.5% real @0.98), occlusion heatmap on the phone.</span></li>
+            <li><span class="k">Hash</span><span class="v">SHA-256 of the scanned frames, so another desk can confirm they checked the same clip.</span></li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3 style="font-size:18px">Request the pilot APK</h3>
+          <p class="panel-sub">Reviewed by the Astra team. Newsroom and fact-check desks first.</p>
+          <form id="pilot-form" novalidate>
+            <div class="form-row">
+              <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" required autocomplete="name"></div>
+              <div class="field"><label for="f-org">Organisation</label><input id="f-org" name="org" required autocomplete="organization"></div>
+            </div>
+            <div class="field"><label for="f-contact">Work email or Signal</label><input id="f-contact" name="contact" required autocomplete="email" placeholder="name@newsroom.org"></div>
+            <div class="field">
+              <label for="f-role">Role</label>
+              <select id="f-role" name="role">
+                <option>Fact-check or newsroom desk</option>
+                <option>Investigative or technology journalist</option>
+                <option>OSINT or security researcher</option>
+                <option>Platform trust and safety</option>
+                <option>Individual Android tester</option>
+              </select>
+            </div>
+            <div class="field"><label for="f-notes">How you verify video today</label><textarea id="f-notes" name="notes" placeholder="WhatsApp tipline triage, Reels and Shorts monitoring, source verification"></textarea></div>
+            <div class="form-foot">
+              <button type="submit" class="pill pill-white">Request Pilot APK</button>
+              <span class="form-status" id="form-status" role="status"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="l"><span class="squircle" style="width:28px;height:28px;border-radius:10px"><svg aria-hidden="true"><use href="#eye"/></svg></span><span><b>Mirage</b> by Astra</span></div>
+    <div class="r">Mirage 1.2 · Android · © 2026 Astra</div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  /* ---------------- Content ---------------- */
+  const ENGINES = {
+    gemini: { name: "MIRAGE X GEMINI", net: "Online. Five frames sent for semantic analysis.", ready: "Using MIRAGE X GEMINI · online", delay: 1400 },
+    mirage: { name: "Mirage 1.2", net: "Airplane Mode. Nothing leaves the phone.", ready: "Using Mirage 1.2 · on this phone", delay: 900 }
+  };
+  const CLIPS = {
+    ai: {
+      src: "assets/mirage_ai_1.webm", poster: "assets/mirage_ai_1_poster.jpg",
+      handle: "@portrait.daily · Reel",
+      sub: "Forwarded clip, shared widely this week",
+      verdict: "It's AI", color: "#FF5252",
+      ev: {
+        gemini: "Hair strands dissolve into the painted background, and the eyes hold a fixed stare while the head moves across frames 2 to 4.",
+        mirage: "Mirage 1.2 checked 5 frames on this phone — all 5 showed strong AI signals."
+      }
+    },
+    real: {
+      src: "assets/mirage_real_1.webm", poster: "assets/mirage_real_1_poster.jpg",
+      handle: "@home.clips · Short",
+      sub: "Cat versus the bedroom door",
+      verdict: "It's not AI", color: "#4CAF50",
+      ev: {
+        gemini: "Handheld shake, natural motion blur and the cat's shadow on the door stay physically consistent across all 5 frames.",
+        mirage: "Mirage 1.2 checked 5 frames on this phone — none showed strong AI signals."
+      }
+    }
+  };
+  const ICON_ONLINE = '<span>5G</span><svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="0.5" fill="#fff"/><rect x="5" y="5.5" width="3" height="6.5" rx="0.5" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="0.5" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="0.5" fill="#fff"/></svg>';
+  const ICON_PLANE = '<svg viewBox="0 0 24 24" aria-label="Airplane mode"><path fill="#fff" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>';
+  const ICON_BATT = '<svg viewBox="0 0 26 12" aria-hidden="true"><rect x="0.5" y="0.5" width="22" height="11" rx="3" fill="none" stroke="#fff" stroke-opacity="0.6"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.5" fill="#fff"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="#fff" fill-opacity="0.6"/></svg>';
+
+  const state = { view: "feed", engine: "gemini", clip: "ai", bubbleOn: true, cardOpen: false, scanning: false };
+
+  /* ---------------- Render ---------------- */
+  function renderFeedback() {
+    $("#rc-fb").innerHTML =
+      '<span class="q">Wrong? Tell Mirage:</span>' +
+      '<button class="fb-pill" data-fb="ai">It\'s AI</button>' +
+      '<button class="fb-pill" data-fb="real">It\'s real</button>';
+  }
+
+  function render() {
+    const clip = CLIPS[state.clip], eng = ENGINES[state.engine];
+
+    // view selection
+    $$("#seg-view button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === state.view)));
+    $("#pane-feed").classList.toggle("on", state.view === "feed");
+    $("#pane-app").classList.toggle("on", state.view !== "feed");
+    $$(".app-tab[data-tab]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.tab === state.view)));
+    $("#tab-scanner").hidden = state.view !== "scanner";
+    $("#tab-model").hidden = state.view !== "model";
+
+    // engine
+    $$("#seg-engine button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.engine === state.engine)));
+    $$(".mcard").forEach(c => c.setAttribute("aria-checked", String(c.dataset.engine === state.engine)));
+    $("#sb-icons").innerHTML = (state.engine === "mirage" ? ICON_PLANE : ICON_ONLINE) + ICON_BATT;
+    $("#ready-sub").textContent = eng.ready;
+
+    // clip
+    $$("#seg-clip button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.clip === state.clip)));
+    const img = $("#feed-img");
+    if (img.getAttribute("src") !== clip.src) {
+      img.setAttribute("poster", clip.poster);
+      img.setAttribute("src", clip.src);
+      const pr = img.play && img.play(); if (pr && pr.catch) pr.catch(() => {});
+    }
+    $("#feed-handle").textContent = clip.handle;
+    $("#feed-sub").textContent = clip.sub;
+
+    // overlay card
+    const v = $("#rc-verdict");
+    v.textContent = clip.verdict; v.style.color = clip.color;
+    $("#rc-ev").textContent = clip.ev[state.engine];
+    $("#rc-model").textContent = eng.name;
+    $("#rcard").classList.toggle("closed", !state.cardOpen || state.scanning);
+    $("#bubble").classList.toggle("hidden", !state.bubbleOn);
+    $("#bubble").classList.toggle("scanning", state.scanning);
+    $("#bubble-switch").setAttribute("aria-checked", String(state.bubbleOn));
+
+  }
+
+  let scanTimer = null;
+  function scan() {
+    if (state.scanning) return;
+    clearTimeout(scanTimer);
+    renderFeedback();
+    const bub = $("#bubble"); bub.classList.add("tap"); setTimeout(() => bub.classList.remove("tap"), 550);
+    state.scanning = true; state.cardOpen = false; render();
+    scanTimer = setTimeout(() => { state.scanning = false; state.cardOpen = true; render(); }, ENGINES[state.engine].delay);
+  }
+
+  /* ---------------- Auto demo: scan the clip, show the verdict, repeat until the visitor takes over ---------------- */
+  let auto = true, autoTimer = null;
+  const stopAuto = () => { auto = false; clearTimeout(autoTimer); };
+  function autoLoop() {
+    if (!auto) return;
+    scan();
+    autoTimer = setTimeout(() => {
+      if (!auto) return;
+      state.cardOpen = false; render();
+      autoTimer = setTimeout(autoLoop, 2600);
+    }, 9000);
+  }
+  autoTimer = setTimeout(autoLoop, 2200);
+  $(".hero-stage").addEventListener("pointerdown", stopAuto, { capture: true });
+  $(".hero-stage").addEventListener("keydown", stopAuto, { capture: true });
+
+  /* ---------------- Events ---------------- */
+  $$("#seg-view button").forEach(b => b.addEventListener("click", () => { state.view = b.dataset.view; render(); }));
+  $$(".app-tab[data-tab]").forEach(t => t.addEventListener("click", () => { state.view = t.dataset.tab; render(); }));
+  $$("#seg-engine button, .mcard").forEach(b => b.addEventListener("click", () => {
+    if (state.engine === b.dataset.engine) return;
+    state.engine = b.dataset.engine;
+    renderFeedback();
+    render();
+  }));
+  $$("#seg-clip button").forEach(b => b.addEventListener("click", () => {
+    if (state.clip === b.dataset.clip) return;
+    state.clip = b.dataset.clip;
+    if (state.view !== "feed") state.view = "feed";
+    render(); scan();
+  }));
+  $("#bubble").addEventListener("click", scan);
+  $("#rcard-x").addEventListener("click", () => { state.cardOpen = false; render(); });
+  $("#bubble-switch").addEventListener("click", () => {
+    state.bubbleOn = !state.bubbleOn;
+    if (!state.bubbleOn) state.cardOpen = false;
+    render();
+  });
+  $("#rc-fb").addEventListener("click", e => {
+    const b = e.target.closest("[data-fb]");
+    if (!b) return;
+    const label = b.dataset.fb === "ai" ? "It's AI" : "It's real";
+    $("#rc-fb").innerHTML = '<span class="q">Saved: "' + label + '". Thanks for telling Mirage.</span>';
+  });
+
+  /* ---------------- Clipboard ---------------- */
+  const NOTE = $("#note").textContent;
+  async function copyText(text, btn, done) {
+    const orig = btn.textContent;
+    try { await navigator.clipboard.writeText(text); }
+    catch (_) {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (__) {}
+      ta.remove();
+    }
+    btn.textContent = done;
+    setTimeout(() => { btn.textContent = orig; }, 1600);
+  }
+  $("#note-copy").addEventListener("click", e => copyText(NOTE, e.currentTarget, "Copied"));
+  $$(".obtn[data-act]").forEach(b => b.addEventListener("click", async () => {
+    if (b.dataset.act === "share" && navigator.share) {
+      try { await navigator.share({ title: "Mirage Verification Note", text: NOTE }); return; } catch (_) { return; }
+    }
+    copyText(NOTE, b, "Copied");
+  }));
+
+  /* ---------------- Occlusion heatmap (7 x 7) ---------------- */
+  // Drop in AI score when each area of frame 3 is hidden. Square centre crop.
+  const HEAT = [
+    [0.02, 0.03, 0.08, 0.14, 0.10, 0.03, 0.02],
+    [0.03, 0.06, 0.22, 0.38, 0.26, 0.06, 0.03],
+    [0.04, 0.10, 0.41, 0.72, 0.48, 0.09, 0.03],
+    [0.03, 0.08, 0.24, 0.36, 0.22, 0.06, 0.02],
+    [0.05, 0.18, 0.30, 0.16, 0.08, 0.04, 0.02],
+    [0.08, 0.44, 0.66, 0.24, 0.06, 0.03, 0.02],
+    [0.05, 0.28, 0.38, 0.12, 0.04, 0.02, 0.01]
+  ];
+  const cv = $("#heat-canvas"), ctx = cv.getContext("2d");
+  const imgData = ctx.createImageData(7, 7);
+  HEAT.forEach((row, r) => row.forEach((v, c) => {
+    const i = (r * 7 + c) * 4;
+    imgData.data[i] = 255; imgData.data[i + 1] = 32; imgData.data[i + 2] = 32;
+    imgData.data[i + 3] = Math.round(Math.min(1, v / 0.72) * 0.78 * 255);
+  }));
+  ctx.putImageData(imgData, 0, 0);
+
+  const heatBtn = $("#heat-btn"), heat = $("#heat");
+  heatBtn.addEventListener("click", () => {
+    const on = !heat.classList.contains("on");
+    heat.classList.toggle("on", on);
+    heatBtn.setAttribute("aria-expanded", String(on));
+    heatBtn.textContent = on ? "Hide what it looked at" : "Show what it looked at";
+    if (on) setTimeout(() => heat.scrollIntoView({ block: "nearest", behavior: "smooth" }), 30);
+  });
+  const frame = $("#heat-frame"), cell = $("#heat-cell"), read = $("#heat-read");
+  frame.addEventListener("mousemove", e => {
+    const rect = frame.getBoundingClientRect();
+    const c = Math.min(6, Math.floor((e.clientX - rect.left) / rect.width * 7));
+    const r = Math.min(6, Math.floor((e.clientY - rect.top) / rect.height * 7));
+    const s = rect.width / 7;
+    Object.assign(cell.style, { display: "block", left: c * s + "px", top: r * s + "px", width: s + "px", height: s + "px" });
+    read.textContent = "Area r" + (r + 1) + " c" + (c + 1) + " · hiding it lowers the AI score by " + HEAT[r][c].toFixed(2);
+  });
+  frame.addEventListener("mouseleave", () => { cell.style.display = "none"; read.textContent = "Hover an area to read its score."; });
+
+  /* ---------------- Demo video chapters ---------------- */
+  const video = $("#demo-video");
+  const chapters = $$(".chapter");
+  chapters.forEach(ch => ch.querySelector("button").addEventListener("click", () => {
+    video.currentTime = Number(ch.dataset.start);
+    const p = video.play(); if (p && p.catch) p.catch(() => {});
+  }));
+  function syncChapters() {
+    const t = video.currentTime;
+    chapters.forEach(ch => {
+      const a = Number(ch.dataset.start), b = Number(ch.dataset.end);
+      const active = t >= a && t < b;
+      ch.classList.toggle("active", active);
+      const pct = t <= a ? 0 : t >= b ? 100 : (t - a) / (b - a) * 100;
+      ch.querySelector(".bar i").style.width = pct + "%";
+    });
+  }
+  ["timeupdate", "seeked", "loadedmetadata"].forEach(ev => video.addEventListener(ev, syncChapters));
+  chapters[0].classList.add("active");
+
+  /* ---------------- Pilot form ---------------- */
+  $("#pilot-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const status = $("#form-status");
+    const val = id => document.getElementById(id).value.trim();
+    const name = val("f-name"), org = val("f-org"), contact = val("f-contact");
+    if (!name || !org || !contact) { status.textContent = "Name, organisation and contact are required."; return; }
+    const subject = "Mirage pilot APK request: " + org;
+    const body = [
+      "Name: " + name,
+      "Organisation: " + org,
+      "Contact: " + contact,
+      "Role: " + val("f-role"),
+      "Current workflow: " + (val("f-notes") || "Not given"),
+      "",
+      "Sent from the Mirage by Astra site."
+    ].join("\n");
+    window.location.href = "mailto:sarovarlakes@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    status.textContent = "Your mail app should open with the request filled in.";
+  });
+
+  renderFeedback();
+  render();
+})();
+</script>
+</body>
+</html>
+
