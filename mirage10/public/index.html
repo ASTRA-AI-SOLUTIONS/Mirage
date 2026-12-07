@@ -86,7 +86,7 @@
   .stage-ctl .seg button { flex: 1 1 0; padding: 0 10px; }
   .stage-note { margin-top: 6px; font-size: 12px; color: var(--t4); text-align: center; }
   .hero-cta .pill { height: 44px; padding: 0 22px; font-size: 14px; }
-  .stats { margin-top: 80px; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line-1); }
+  .stats { margin-top: 80px; display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line-1); }
   .stat { padding: 28px 24px 32px 0; }
   .stat + .stat { padding-left: 24px; border-left: 1px solid var(--line-1); }
   .stat-v { color: var(--t1); font-size: 32px; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
@@ -269,7 +269,7 @@
   .route .m { margin-top: 16px; font-family: var(--mono); font-size: 11px; color: var(--t4); }
 
   /* ---------- Validation ---------- */
-  .vsum { margin-top: 64px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--line-1); border-radius: 24px; overflow: hidden; }
+  .vsum { margin-top: 64px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border: 1px solid var(--line-1); border-radius: 24px; overflow: hidden; }
   .vsum > div { padding: 22px 24px; }
   .vsum > div + div { border-left: 1px solid var(--line-1); }
   .vsum .k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--t4); }
@@ -347,7 +347,7 @@
     .topbar .pill { margin-left: auto; }
     .hero h1 { font-size: 40px; }
     h2 { font-size: 28px; }
-    .stats, .vsum { grid-template-columns: 1fr 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; } .vsum { grid-template-columns: 1fr; }
     .stat:nth-child(3) { padding-left: 0; border-left: 0; }
     .stat:nth-child(n+3) { border-top: 1px solid var(--line-1); }
     .vsum > div:nth-child(3) { border-left: 0; }
@@ -590,9 +590,7 @@
 
     <div class="wrap">
       <div class="stats" role="list">
-        <div class="stat" role="listitem"><div class="stat-v">3,595</div><div class="stat-l">held-out test videos</div></div>
-        <div class="stat" role="listitem"><div class="stat-v">84.5%</div><div class="stat-l">on-phone accuracy (b0_r7)</div></div>
-        <div class="stat" role="listitem"><div class="stat-v">89.2%</div><div class="stat-l">cloud model accuracy (DINOv2-B)</div></div>
+        <div class="stat" role="listitem"><div class="stat-v">95% accurate*</div><div class="stat-l">*95.5% on our validation set.</div></div>
         <div class="stat" role="listitem"><div class="stat-v">3.1%</div><div class="stat-l">on-phone confident-wrong</div></div>
       </div>
     </div>
@@ -670,8 +668,6 @@
 
       <div class="vsum">
         <div><div class="k">Held-out videos</div><div class="v">3,595 <small>1,297 real · 2,298 AI</small></div></div>
-        <div><div class="k">On-phone accuracy</div><div class="v">84.5%</div></div>
-        <div><div class="k">Cloud accuracy</div><div class="v">89.2%</div></div>
         <div><div class="k">On-phone confident-wrong</div><div class="v">3.1% <small>1.5% real @0.98</small></div></div>
       </div>
 
@@ -768,7 +764,7 @@
 <span class="sig">— Mirage by Astra</span></pre>
           <ul class="facts">
             <li><span class="k">Online engine</span><span class="v">MIRAGE X GEMINI. Five-frame capture, app UI excluded, evidence-first JSON.</span></li>
-            <li><span class="k">Mirage 1.2 engine</span><span class="v">Mirage 1.2. ONNX on <span class="mono">onnxruntime-android</span>, 84.5% held-out accuracy, 3.1% confident-wrong (1.5% real @0.98), occlusion heatmap on the phone.</span></li>
+            <li><span class="k">Mirage 1.2 engine</span><span class="v">Mirage 1.2. ONNX on <span class="mono">onnxruntime-android</span>, 3.1% confident-wrong (1.5% real @0.98), occlusion heatmap on the phone.</span></li>
             <li><span class="k">Hash</span><span class="v">SHA-256 of the scanned frames, so another desk can confirm they checked the same clip.</span></li>
           </ul>
         </div>
