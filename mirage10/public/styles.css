@@ -698,3 +698,14 @@ textarea { resize: vertical; }
   th, td { padding: 4px 0; border: 0; text-align: left !important; white-space: normal !important; }
   td::before { content: attr(data-l) ": "; color: var(--ink-tertiary); font-size: 12px; }
 }
+
+/* ---------- Legal P0: disclaimers & long labels ---------- */
+.acc-note { max-width: 62ch; }
+.rcard-model-long { line-height: 1.35; letter-spacing: 0.01em; overflow-wrap: anywhere; }
+.vmeta { line-height: 1.45; overflow-wrap: anywhere; }
+.stat-label { overflow-wrap: anywhere; }
+.disc-tag { margin: 14px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-secondary); }
+.disc-tag a { color: var(--accent); }
+.disc-full { font-size: 12.5px; line-height: 1.55; color: var(--ink-dark-secondary); }
+.disc-full b { color: #d2d2d7; font-weight: 600; }
+.foot-tm { flex-basis: 100%; margin: 6px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--ink-tertiary); }
