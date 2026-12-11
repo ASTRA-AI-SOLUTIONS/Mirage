@@ -769,3 +769,4 @@ body > .legal-nav .nav-in { display: flex; align-items: center; justify-content:
 .res-body p, .res-body li { line-height: 1.6; }
 .res-body blockquote { margin: 16px 0; padding-left: 14px; border-left: 3px solid var(--hairline, #ccc); }
 @media (max-width: 600px) { .sample-dl { grid-template-columns: 1fr; } .legal-nav-links { gap: 12px; font-size: 14px; } }
+@media (max-width: 860px) { .sample-table { min-width: 0; } .sample-table td { opacity: 1; color: var(--ink, #1d1d1f); } .sample-table tr { margin-bottom: 14px; } }
