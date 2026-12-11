@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mirage by Astra — AI video detection that shows its work</title>
-<meta name="description" content="Mirage by Astra checks videos right where they appear and gives you a calibrated verdict, visual evidence, and a hashed verification note. 95% accurate* (*95.5% on Astra's internal validation set; not an independent benchmark).">
+<meta name="description" content="Mirage by Astra checks videos right where they appear and gives you a calibrated verdict, visual evidence, and a hashed verification note. The detection output is a triage signal, not proof.">
 <meta name="theme-color" content="#fbfbfd">
 <link rel="preload" href="assets/video/mirage-poster.jpg" as="image">
 <link rel="stylesheet" href="styles.css">
@@ -60,8 +60,8 @@
       <p class="sub reveal">Mirage checks videos right where they appear—Reels, Shorts, WhatsApp, and X—delivering a calibrated verdict, the visual evidence behind it, and a verification note your team can file.</p>
 
       <div class="accuracy-callout reveal" aria-label="Accuracy summary">
-        <span class="acc-figure">95% accurate*</span>
-        <span class="acc-note">*95.5% on Astra's internal validation set (checkpoint-selection split, not an independent real-world benchmark). On our 3,595-video held-out test set, shipped models scored 84.5% (on-device) and 89.2% (cloud); performance is lower on heavily re-compressed social clips (69%–74%). Automated triage signal only—not standalone proof.</span>
+        <span class="acc-figure">A triage signal, not proof.</span>
+        <span class="acc-note">On our 3,595-video held-out test set, shipped models scored 84.5% (on-device) and 89.2% (cloud); performance is lower on heavily re-compressed social clips (69%–74%). Automated triage signal only—not standalone proof.</span>
       </div>
 
       <div class="ctas reveal">
@@ -237,14 +237,14 @@
       <div class="center section-head">
         <p class="eyebrow reveal">Validation &amp; Transparency</p>
         <h2 id="val-h" class="reveal">Including where Mirage fails.</h2>
-        <p class="sub reveal">Clear numbers upfront—from our validation set to 3,595 held-out stress-test videos, including known weak spots.</p>
+        <p class="sub reveal">Clear numbers upfront—from 3,595 held-out stress-test videos, including known weak spots.</p>
       </div>
 
       <div class="stat-grid reveal">
         <div class="stat-card">
-          <div class="stat-val">95%<span class="stat-star">*</span></div>
-          <div class="stat-label">Accurate</div>
-          <div class="stat-sub">*95.5% on Astra's internal validation set; held-out results below are lower. Not a guarantee.</div>
+          <div class="stat-val">Triage</div>
+          <div class="stat-label">A triage signal, not proof</div>
+          <div class="stat-sub">Held-out results below. Not a guarantee.</div>
         </div>
         <div class="stat-card">
           <div class="stat-val">3,595</div>
@@ -323,7 +323,7 @@
       </div>
 
       <div class="fine reveal">
-        <p><b>Accuracy note.</b> Headline accuracy is 95% accurate* (*95.5% on Astra's internal validation set, a checkpoint-selection split rather than an independent real-world benchmark). Per-source diagnostics above reflect our 3,595-video held-out stress-test across shipped checkpoints (<code>b0_r7</code> and <code>dinov2_b_reg_r10hr</code>) so verification teams can see known edge cases—including multi-hop re-compression and heavily graded stock footage—before deploying.</p>
+        <p><b>Accuracy note.</b> The detection output is a triage signal, not proof. Per-source diagnostics above reflect our 3,595-video held-out stress-test across shipped checkpoints (<code>b0_r7</code> and <code>dinov2_b_reg_r10hr</code>) so verification teams can see known edge cases—including multi-hop re-compression and heavily graded stock footage—before deploying.</p>
         <p><b>Editorial guidance.</b> Mirage Semantic Engine (powered by Google Gemini API) is a general-purpose online reasoning engine and is not part of this per-source matrix. Treat every Mirage verdict as an automated triage signal, not standalone proof.</p>
         <p class="disc-full"><b>AI output &amp; performance benchmark disclaimer.</b> Mirage is an AI-assisted media triage tool provided by Astra. All Mirage outputs—including three-tier verdicts (It's AI, Partial AI, It's not AI), occlusion heatmaps, plain-English visual anomaly descriptions (Mirage Semantic Engine, powered by Google Gemini API), and SHA-256 Verification Notes—are probabilistic, automated triage signals only. They are not deterministic forensic proof, legal certification, or a guarantee of authenticity or synthetic origin. <b>No AI detector is 100% accurate.</b> False positives (flagging authentic footage as AI) and false negatives (missing synthetic media) occur, especially on heavily re-compressed multi-hop social videos, color-graded stock footage, low-resolution clips, or novel generative models. Published accuracy metrics reflect point-in-time internal evaluations on specified datasets and model checkpoints (for example, internal validation splits versus our 3,595-video held-out stress-test) and are not contractual warranties, SLAs, or guarantees of real-world performance on your content. Online semantic reasoning (Google Gemini API) is not covered by the pixel-model held-out matrix. A SHA-256 Verification Note hashes the sampled frames at scan time for workflow logging; it does not certify the truth of the verdict. Users and organizations remain solely responsible for independent human review and verification before taking editorial, moderation, takedown, or legal action.</p>
       </div>
@@ -337,6 +337,7 @@
         <p class="eyebrow reveal">Newsroom &amp; T&amp;S Pilot</p>
         <h2 id="pilot-h" class="reveal">Put Mirage on your verification desk.</h2>
         <p class="sub reveal">Fact-check desks, OSINT investigators, and journalists can book a pilot directly with Astra.</p>
+        <p class="sub reveal"><b>Free 14-day pilot</b>, or a <b>$375 paid evaluation</b>.</p>
       </div>
 
       <div class="grid2 pilot-grid">
@@ -355,7 +356,7 @@ Note:     Automated signal for editorial triage, not standalone proof.
 — Mirage by Astra</pre>
           <p class="disc-tag">Automated AI triage signal—not forensic proof. Results vary by compression and media type; no detector is 100% accurate. See held-out methodology and limits under <a href="#validation">Validation</a>.</p>
           <dl class="facts">
-            <dt>Accuracy</dt><dd>95% accurate* (*95.5% on Astra's internal validation set; held-out figures are lower, see Validation), with calibrated 3-tier routing designed to flag ambiguous clips.</dd>
+            <dt>Accuracy</dt><dd>A triage signal, not proof (held-out figures under Validation), with calibrated 3-tier routing designed to flag ambiguous clips.</dd>
             <dt>Evidence</dt><dd>Plain-English anomaly summary via Mirage Semantic Engine (powered by Google Gemini API) plus occlusion heatmap attribution.</dd>
             <dt>Provenance</dt><dd>SHA-256 hash of scanned frames so another desk can confirm they checked the same clip. Optional local ONNX mode available when offline.</dd>
           </dl>
@@ -402,6 +403,8 @@ Note:     Automated signal for editorial triage, not standalone proof.
       <a href="#capabilities">Capabilities</a>
       <a href="#validation">Validation</a>
       <a href="#pilot">Pilot</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
     </div>
     <span class="foot-copy">Mirage 1.2 · Android · © 2026 Astra</span>
     <p class="foot-tm">Google, Gemini, Android and other marks are trademarks of their respective owners; no endorsement implied.</p>
