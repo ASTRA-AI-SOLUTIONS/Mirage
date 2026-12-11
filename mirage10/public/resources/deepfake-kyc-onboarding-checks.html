@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deepfake Detection for KYC Onboarding: A Practical Checklist — Mirage by Astra</title>
+<meta name="description" content="Where deepfake selfie, video and injection risk enters KYC onboarding, which checks to add at each step, and when to escalate to a human reviewer.">
+<link rel="canonical" href="https://mirage12.vercel.app/resources/deepfake-kyc-onboarding-checks">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mirage by Astra">
+<meta property="og:title" content="Deepfake Detection for KYC Onboarding: A Practical Checklist — Mirage by Astra">
+<meta property="og:description" content="Where deepfake selfie, video and injection risk enters KYC onboarding, which checks to add at each step, and when to escalate to a human reviewer.">
+<meta property="og:url" content="https://mirage12.vercel.app/resources/deepfake-kyc-onboarding-checks">
+<meta property="og:image" content="https://mirage12.vercel.app/assets/video/mirage-poster.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Deepfake Detection for KYC Onboarding: A Practical Checklist — Mirage by Astra">
+<meta name="twitter:description" content="Where deepfake selfie, video and injection risk enters KYC onboarding, which checks to add at each step, and when to escalate to a human reviewer.">
+<meta name="theme-color" content="#fbfbfd">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Deepfake Detection for KYC Onboarding: A Practical Checklist","description":"Where deepfake selfie, video and injection risk enters KYC onboarding, which checks to add at each step, and when to escalate to a human reviewer.","datePublished":"2026-12-12","url":"https://mirage12.vercel.app/resources/deepfake-kyc-onboarding-checks","mainEntityOfPage":"https://mirage12.vercel.app/resources/deepfake-kyc-onboarding-checks","publisher":{"@type":"Organization","name":"Mirage","url":"https://mirage12.vercel.app/"}}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs><symbol id="eye" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512,320C340.6,320 196.4,420.2 128,512c68.4,91.8 212.6,192 384,192s315.6,-100.2 384,-192C827.6,420.2 683.4,320 512,320zM512,640c-70.7,0 -128,-57.3 -128,-128s57.3,-128 128,-128s128,57.3 128,128S582.7,640 512,640zM512,448c-35.3,0 -64,28.7 -64,64s28.7,64 64,64s64,-28.7 64,-64S547.3,448 512,448z"/></symbol></defs>
+</svg>
+<header class="legal-nav">
+  <div class="nav-in">
+    <a class="brand" href="/" aria-label="Mirage by Astra, home">
+      <span class="squircle"><svg aria-hidden="true"><use href="#eye"/></svg></span>
+      <span class="brand-name">Mirage</span>
+      <span class="brand-by">by Astra</span>
+    </a>
+    <span class="legal-nav-links"><a class="back" href="/resources">Resources</a><a class="back" href="/">&larr; Back to site</a></span>
+  </div>
+</header>
+
+<main id="main" class="pilot-page seg-page res-page">
+  <article class="wrap pilot-wrap res-article">
+    <div class="section-head">
+      <p class="eyebrow"><a href="/resources">Resources</a> · KYC / Fraud</p>
+      <h1 class="pilot-title">Deepfake Detection for KYC Onboarding: A Practical Checklist</h1>
+      <p class="res-date"><time datetime="2026-12-12">12 December 2026</time></p>
+    </div>
+    <div class="res-body">
+<p>Deepfake detection for KYC onboarding is no longer a niche concern. Face-swapped selfies, replayed video and synthetic streams injected straight into the capture pipeline can all reach a liveness step that was built for printed photos and masks. This checklist walks fraud and KYC teams through each stage of a typical remote onboarding flow, shows where synthetic-media risk enters, and suggests which checks to add and when a human should take over.</p>
+<p>You do not need any particular vendor to use it. Most of the controls below are process and configuration changes.</p>
+<h2>Why regulators now name deepfakes in onboarding</h2>
+<p>In November 2024 the US Financial Crimes Enforcement Network issued an alert (FIN-2024-Alert004) on fraud schemes that use deepfake media to target financial institutions (<a href="https://www.fincen.gov/news/news-releases/fincen-issues-alert-fraud-schemes-involving-deepfake-media-targeting-financial">FinCEN press release</a>). If you file suspicious activity reports, read the alert itself for its red flags and filing instructions.</p>
+<p>NIST's revised digital identity guidelines, <a href="https://pages.nist.gov/800-63-4/sp800-63a.html">SP 800-63A-4</a>, cover presentation attack detection and add controls against digital injection and forged media in remote identity proofing. Even if you are not bound by NIST, it is a useful reference model for your own controls.</p>
+<h2>Where deepfake risk enters onboarding</h2>
+<p>Map your flow against these four entry points:</p>
+<ol><li><strong>Document capture.</strong> A forged or AI-edited ID image, or a genuine document paired with someone else's face.</li><li><strong>Selfie capture.</strong> A face-swapped or fully generated still image shown to the camera or uploaded.</li><li><strong>Video or liveness capture.</strong> A pre-recorded or real-time face-swap video played to the camera (a presentation attack).</li><li><strong>The capture channel itself.</strong> A virtual camera, emulator or hooked app that feeds synthetic frames into your SDK without any physical camera (an injection attack).</li></ol>
+<p>The first three can often be caught by examining the media. The fourth needs device- and session-level signals as well, because the frames may look perfect.</p>
+<h2>Deepfake detection for KYC onboarding, step by step</h2>
+<h3>Step 1: Before capture (device and session)</h3>
+<ul><li>Record device, OS, app version and SDK version for every session.</li><li>Flag virtual cameras, emulators, rooted or jailbroken devices and debugging tools where your SDK supports it.</li><li>Watch velocity: many applications from one device, IP range or payment instrument.</li><li>Prefer native-app capture over browser upload for higher-risk products, because it gives you more control of the camera path.</li></ul>
+<h3>Step 2: Document capture</h3>
+<ul><li>Require live capture rather than gallery upload where possible.</li><li>Check document security features and cross-check data fields against issuing-authority or database checks available in your market.</li><li>Compare the document photo with the selfie, and look for the <em>same</em> document image reused across different applicants.</li></ul>
+<h3>Step 3: Selfie and liveness</h3>
+<ul><li>Use active or passive liveness with presentation attack detection, and keep the vendor's raw scores, not just pass/fail.</li><li>Randomise challenges (head turn, timing, prompts) so a pre-recorded clip cannot anticipate them.</li><li>Watch for visual tells: unnatural blinking, warping around the jaw, hairline or glasses, lighting that does not match the background, and lip movement out of sync with prompts.</li></ul>
+<h3>Step 4: Synthetic-media triage on the captured media</h3>
+<p>Add a separate check that asks one narrow question: <em>does this selfie or video look AI-generated or manipulated?</em> It can be an in-house model, your liveness vendor's deepfake module, or a dedicated tool. Mirage is one option here: it reads a clip and returns AI, partial AI or not AI with a one-line reason. Use it, or any similar tool, as a triage signal, not proof. A score routes the case; it does not decide it.</p>
+<h3>Step 5: Decision rules</h3>
+<p>Write rules in advance so analysts are not improvising:</p>
+<ul><li><strong>Auto-pass:</strong> all checks clean, low-risk product.</li><li><strong>Step-up:</strong> one weak signal (for example a borderline liveness score). Ask for a fresh capture on a different device, or an additional document.</li><li><strong>Human review:</strong> any synthetic-media flag, any injection or emulator signal, or a document/selfie mismatch.</li><li><strong>Decline or report:</strong> confirmed manipulation, following your internal fraud and SAR procedures.</li></ul>
+<h2>When to escalate to human review</h2>
+<p>Escalate to a trained analyst, not an automated decline, when:</p>
+<ul><li>An automated detector says &quot;AI&quot; or &quot;partial AI&quot; on a selfie or liveness clip.</li><li>Liveness passes but device signals suggest a virtual camera or emulator.</li><li>The same face appears under different identities, or different faces under one identity.</li><li>The customer refuses or repeatedly fails a step-up request.</li><li>The account is high-value, high-risk or politically exposed.</li></ul>
+<p>Human review matters both for fairness and because no detector is right every time. Lighting, compression and cheap front cameras can make real faces look odd. Give analysts the original media, all scores and a short reason code. Then record what they decided and why.</p>
+<h2>Logging and feedback</h2>
+<ul><li>Keep an audit trail: inputs, model versions, scores, analyst decision and timestamp.</li><li>Feed confirmed outcomes back to tune thresholds.</li><li>Review a sample of auto-passed cases regularly. Missed deepfakes do not raise their hands.</li><li>Check data-retention rules for biometric media in each market before storing clips.</li></ul>
+<h2>Common objections</h2>
+<p><strong>&quot;Our liveness vendor already handles this.&quot;</strong> Possibly. Ask them specifically how they test against injection attacks and face-swap video, not only printed photos and masks. A second, independent signal on high-risk cases is a cheap way to find gaps.</p>
+<p><strong>&quot;Won't this add friction?&quot;</strong> Most of these checks run in the background. Only flagged cases see a step-up or a review.</p>
+<p><strong>&quot;What happens to the clips we test?&quot;</strong> Ask every vendor. For example, Mirage pilot clips are processed locally, never sent to a cloud AI service, and deleted within 25 hours.</p>
+<h2>Try it on your own onboarding clips</h2>
+<p>If you want to see how an independent synthetic-media signal fits into Step 4, start a <a href="https://mirage12.vercel.app/pilot">free 14-day pilot</a> on your own clips. You can find more on KYC and fraud use cases on our <a href="https://mirage12.vercel.app/kyc-fraud">KYC and fraud page</a>.</p>
+    </div>
+    <p class="res-seg"><a href="/kyc-fraud">Mirage for KYC / Fraud &rarr;</a></p>
+    <section class="seg-block seg-ask center" aria-labelledby="h-cta">
+      <h2 id="h-cta">Try Mirage on your own clips</h2>
+      <p>Mirage gives a triage signal, not proof. Clips are deleted within 25 hours.</p>
+      <p><a class="pill cta-strong" href="/pilot">Start a free 14-day pilot</a></p>
+      <p class="sample-link"><a href="/sample-report">See a sample report</a></p>
+    </section>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-in">
+    <span class="brand"><span class="squircle sm"><svg aria-hidden="true"><use href="#eye"/></svg></span><span><b>Mirage</b> by Astra</span></span>
+    <div class="foot-links"><a href="/">Home</a><a href="/kyc-fraud">KYC / Fraud</a><a href="/trust-safety">Trust &amp; Safety</a><a href="/newsrooms">Newsrooms</a><a href="/resources">Resources</a><a href="/privacy">Privacy</a><a href="/cookies">Cookies</a></div>
+    <span class="foot-copy">Mirage 1.2 · © 2026 Astra</span>
+  </div>
+</footer>
+</body>
+</html>

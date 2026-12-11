@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Mirage pilot report (illustrative) — Mirage by Astra</title>
+<meta name="description" content="See what a Mirage pilot report contains: verdict, score, model version, SHA-256 fingerprint and deletion time for each clip. A triage signal, not proof.">
+<link rel="canonical" href="https://mirage12.vercel.app/sample-report">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mirage by Astra">
+<meta property="og:title" content="Sample Mirage pilot report (illustrative) — Mirage by Astra">
+<meta property="og:description" content="See what a Mirage pilot report contains: verdict, score, model version, SHA-256 fingerprint and deletion time for each clip. A triage signal, not proof.">
+<meta property="og:url" content="https://mirage12.vercel.app/sample-report">
+<meta property="og:image" content="https://mirage12.vercel.app/assets/video/mirage-poster.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Sample Mirage pilot report (illustrative) — Mirage by Astra">
+<meta name="twitter:description" content="See what a Mirage pilot report contains: verdict, score, model version, SHA-256 fingerprint and deletion time for each clip. A triage signal, not proof.">
+<meta name="theme-color" content="#fbfbfd">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs><symbol id="eye" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512,320C340.6,320 196.4,420.2 128,512c68.4,91.8 212.6,192 384,192s315.6,-100.2 384,-192C827.6,420.2 683.4,320 512,320zM512,640c-70.7,0 -128,-57.3 -128,-128s57.3,-128 128,-128s128,57.3 128,128S582.7,640 512,640zM512,448c-35.3,0 -64,28.7 -64,64s28.7,64 64,64s64,-28.7 64,-64S547.3,448 512,448z"/></symbol></defs>
+</svg>
+<header class="legal-nav">
+  <div class="nav-in">
+    <a class="brand" href="/" aria-label="Mirage by Astra, home">
+      <span class="squircle"><svg aria-hidden="true"><use href="#eye"/></svg></span>
+      <span class="brand-name">Mirage</span>
+      <span class="brand-by">by Astra</span>
+    </a>
+    <span class="legal-nav-links"><a class="back" href="/resources">Resources</a><a class="back" href="/">&larr; Back to site</a></span>
+  </div>
+</header>
+
+<main id="main" class="pilot-page seg-page sample-page">
+  <article class="wrap pilot-wrap">
+    <p class="badge-illustrative" role="note"><b>Illustrative sample</b> — the values on this page are illustrative, not a real customer run.</p>
+    <div class="center section-head">
+      <p class="eyebrow">Sample report</p>
+      <h1 class="pilot-title">What a Mirage pilot report looks like.</h1>
+    </div>
+    <section class="seg-block" aria-labelledby="h-what">
+      <h2 id="h-what">What you get for each clip</h2>
+      <p>When you run a pilot, Mirage scans each clip locally on our own systems and returns one row per clip. The fields below are the real fields from our pilot report (<code>results.csv</code>); the values are illustrative. Each result is a <b>triage signal, not proof</b>: a human still makes the final call.</p>
+    </section>
+    <section class="seg-block" aria-labelledby="h-run">
+      <h2 id="h-run">Run summary</h2>
+      <dl class="sample-dl">
+        <dt>Run (UTC)</dt><dd>2026-12-12 09:14 UTC</dd>
+        <dt>Model (<code>model_version</code>)</dt><dd>b0_r7 (shipping, = APK mirage_v1_2.onnx) sha256:e0d4ff4b6c11</dd>
+        <dt>Clips</dt><dd>3 (3 scored, 0 errors)</dd>
+        <dt>Counts per label</dt><dd>It's AI: 1 · Partial AI: 1 · It's not AI: 1</dd>
+        <dt>Clip retention</dt><dd>Working copies are deleted right after processing; every clip is deleted within 25 hours of receipt.</dd>
+      </dl>
+    </section>
+    <section class="seg-block" aria-labelledby="h-rows">
+      <h2 id="h-rows">Per-clip results</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Per-clip results table">
+      <table class="sample-table">
+        <thead><tr><th><code>clip_id</code></th><th><code>verdict</code> / <code>verdict_key</code></th><th><code>score</code></th><th><code>confidence</code></th><th><code>n_frames</code></th><th><code>sha256</code></th><th><code>scanned_at_utc</code></th><th><code>deletion_due_utc</code></th></tr></thead>
+        <tbody>
+<tr><td><code>3f9c2a71…</code></td><td><b>It's AI</b><br><code>synthetic</code></td><td>0.9912</td><td>0.9912</td><td>5</td><td><code>a41be0c9d27f…</code></td><td>2026-12-12 09:14:03 UTC</td><td>2026-12-13 09:14:03 UTC</td></tr>
+<tr><td><code>b7e01d55…</code></td><td><b>Partial AI</b><br><code>inconclusive</code></td><td>0.3615</td><td>0.6385</td><td>5</td><td><code>5d0e8f17ac63…</code></td><td>2026-12-12 09:14:09 UTC</td><td>2026-12-13 09:14:09 UTC</td></tr>
+<tr><td><code>e2a6d4f8…</code></td><td><b>It's not AI</b><br><code>real</code></td><td>0.0459</td><td>0.9541</td><td>5</td><td><code>9c72b3e5f018…</code></td><td>2026-12-12 09:14:15 UTC</td><td>2026-12-13 09:14:15 UTC</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="pilot-small">The table scrolls sideways on small screens.</p>
+    </section>
+    <section class="seg-block" aria-labelledby="h-read">
+      <h2 id="h-read">How to read it</h2>
+      <ul>
+        <li><b><code>score</code></b>: the model's AI score for the clip, averaged over <code>n_frames</code> sampled frames (0 to 1).</li>
+        <li><b><code>verdict</code></b>: <b>It's AI</b> at a score of 0.98 or more, <b>It's not AI</b> at 0.10 or less, and <b>Partial AI</b> in between, which we flag for a human to review.</li>
+        <li><b><code>confidence</code></b>: how far the score sits toward the verdict it gave. Clips marked Partial AI, or with low confidence, are listed for review.</li>
+        <li><b><code>clip_id</code></b> is a random ID and <b><code>sha256</code></b> is a fingerprint of the file. We keep no file names, frames or copies.</li>
+        <li><b><code>deletion_due_utc</code></b>: when the clip is due for deletion. Every clip is <b>deleted within 25 hours</b> of receipt.</li>
+      </ul>
+      <p>Mirage is a <b>triage signal, not proof</b>. It tells your team which clips deserve a closer look.</p>
+    </section>
+    <section class="seg-block seg-ask center" aria-labelledby="h-ask">
+      <h2 id="h-ask">Get this report on your own clips</h2>
+      <p>Run a free 14-day pilot and we send you this report for your clips.</p>
+      <p><a class="pill cta-strong" href="/pilot">Start a free 14-day pilot</a></p>
+      <p class="pilot-small">Free 14-day pilot, or a $375 paid evaluation (100 clips).</p>
+    </section>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-in">
+    <span class="brand"><span class="squircle sm"><svg aria-hidden="true"><use href="#eye"/></svg></span><span><b>Mirage</b> by Astra</span></span>
+    <div class="foot-links"><a href="/">Home</a><a href="/kyc-fraud">KYC / Fraud</a><a href="/trust-safety">Trust &amp; Safety</a><a href="/newsrooms">Newsrooms</a><a href="/resources">Resources</a><a href="/privacy">Privacy</a><a href="/cookies">Cookies</a></div>
+    <span class="foot-copy">Mirage 1.2 · © 2026 Astra</span>
+  </div>
+</footer>
+</body>
+</html>
