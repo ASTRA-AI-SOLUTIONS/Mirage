@@ -8,6 +8,15 @@
   if (!form) return;
   var $ = function (id) { return document.getElementById(id); };
   var clean = function (v, max) { return String(v || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, max); };
+  // ?segment=<slug> from the segment landing pages: fixed subject + preselected segment.
+  var SEG_PARAM = {
+    'kyc-fraud': { name: 'KYC / Fraud', option: 'KYC / fraud' },
+    'trust-safety': { name: 'Trust & Safety', option: 'BPO / trust & safety' },
+    'newsrooms': { name: 'Newsroom', option: 'Fact-check / newsroom' }
+  };
+  var segParam = null;
+  try { segParam = SEG_PARAM[new URLSearchParams(window.location.search).get('segment')] || null; } catch (e) { segParam = null; }
+  if (segParam) $('p-segment').value = segParam.option;
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -33,7 +42,7 @@
       if (first) $(first).focus();
       return;
     }
-    var subject = '[Mirage pilot] ' + d.org + ' — ' + d.segment;
+    var subject = segParam ? '[Mirage pilot] ' + segParam.name : '[Mirage pilot] ' + d.org + ' — ' + d.segment;
     var body = [
       'Free 14-day pilot request (mirage12.vercel.app/pilot)',
       '',

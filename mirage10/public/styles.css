@@ -734,3 +734,17 @@ textarea { resize: vertical; }
 
 body > .legal-nav { border-bottom: 1px solid var(--hairline); background: var(--surface-canvas); }
 body > .legal-nav .nav-in { display: flex; align-items: center; justify-content: space-between; height: var(--nav-h); max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+/* Segment pages, Who it's for, What happens next (2026-12-12) */
+.seg-block { margin: 32px 0; }
+.seg-block h2, .pilot-next h2, .pilot-form-h { font-size: 24px; margin: 0 0 10px; }
+.seg-block p { font-size: 17px; line-height: 1.55; color: var(--ink-secondary); margin: 0 0 12px; }
+.seg-ask { background: var(--surface-alt); border-radius: 20px; padding: 28px 24px; }
+.pilot-next { margin: 8px 0 28px; }
+.next-steps { margin: 0; padding-left: 22px; display: grid; gap: 8px; font-size: 16px; color: var(--ink-secondary); }
+.pilot-form-h { margin-top: 8px; }
+.who-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.who-card { display: block; text-decoration: none; color: inherit; }
+.who-card p { color: var(--ink-secondary); margin: 8px 0 14px; }
+.who-more { color: var(--accent); font-weight: 500; }
+@media (max-width: 760px) { .who-grid { grid-template-columns: 1fr; } }
