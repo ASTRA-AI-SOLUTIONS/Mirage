@@ -119,7 +119,7 @@ ${main}
 <footer class="footer">
   <div class="wrap foot-in">
     <span class="brand"><span class="squircle sm"><svg aria-hidden="true"><use href="#eye"/></svg></span><span><b>Mirage</b> by Astra</span></span>
-    <div class="foot-links"><a href="/">Home</a><a href="/kyc-fraud">KYC / Fraud</a><a href="/trust-safety">Trust &amp; Safety</a><a href="/newsrooms">Newsrooms</a><a href="/resources">Resources</a><a href="/privacy">Privacy</a><a href="/cookies">Cookies</a></div>
+    <div class="foot-links"><a href="/">Home</a><a href="/kyc-fraud">KYC / Fraud</a><a href="/trust-safety">Trust &amp; Safety</a><a href="/newsrooms">Newsrooms</a><a href="/resources">Resources</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/cookies">Cookies</a></div>
     <span class="foot-copy">Mirage 1.2 · © 2026 Astra</span>
   </div>
 </footer>
