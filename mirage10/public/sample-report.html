@@ -3,19 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sample Mirage pilot report (illustrative) — Mirage by Astra</title>
+<title>Sample Mirage pilot report — Mirage by Astra</title>
 <meta name="description" content="See what a Mirage pilot report contains: verdict, score, model version, SHA-256 fingerprint and deletion time for each clip. A triage signal, not proof.">
 <link rel="canonical" href="https://mirage12.vercel.app/sample-report">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mirage by Astra">
-<meta property="og:title" content="Sample Mirage pilot report (illustrative) — Mirage by Astra">
+<meta property="og:title" content="Sample Mirage pilot report — Mirage by Astra">
 <meta property="og:description" content="See what a Mirage pilot report contains: verdict, score, model version, SHA-256 fingerprint and deletion time for each clip. A triage signal, not proof.">
 <meta property="og:url" content="https://mirage12.vercel.app/sample-report">
-<meta property="og:image" content="https://mirage12.vercel.app/assets/video/mirage-poster.jpg">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Sample Mirage pilot report (illustrative) — Mirage by Astra">
+<meta property="og:image" content="https://mirage12.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sample Mirage pilot report — Mirage by Astra">
 <meta name="twitter:description" content="See what a Mirage pilot report contains: verdict, score, model version, SHA-256 fingerprint and deletion time for each clip. A triage signal, not proof.">
+<meta name="twitter:image" content="https://mirage12.vercel.app/og-image.png">
 <meta name="theme-color" content="#fbfbfd">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -35,22 +39,23 @@
 
 <main id="main" class="pilot-page seg-page sample-page">
   <article class="wrap pilot-wrap">
-    <p class="badge-illustrative" role="note"><b>Illustrative sample</b> — the values on this page are illustrative, not a real customer run.</p>
+    <p class="badge-illustrative" role="note"><b>Real local run on synthetic test clips</b> — generated locally with <code>b0_r7</code> (<code>mirage.onnx</code>) on 3 non-PII synthetic test clips; not a customer run.</p>
     <div class="center section-head">
       <p class="eyebrow">Sample report</p>
       <h1 class="pilot-title">What a Mirage pilot report looks like.</h1>
     </div>
     <section class="seg-block" aria-labelledby="h-what">
       <h2 id="h-what">What you get for each clip</h2>
-      <p>When you run a pilot, Mirage scans each clip locally on our own systems and returns one row per clip. The fields below are the real fields from our pilot report (<code>results.csv</code>); the values are illustrative. Each result is a <b>triage signal, not proof</b>: a human still makes the final call.</p>
+      <p>When you run a pilot, Mirage scans each clip locally on our own systems and returns one row per clip. The table below is a real local run of <code>batch_eval.py</code> (<code>results.csv</code>) against our shipping <code>b0_r7</code> model on 3 deterministic non-PII synthetic test clips, with SHA-256 manifest verification. Each result is a <b>triage signal, not proof</b>: a human still makes the final call.</p>
     </section>
     <section class="seg-block" aria-labelledby="h-run">
       <h2 id="h-run">Run summary</h2>
       <dl class="sample-dl">
-        <dt>Run (UTC)</dt><dd>2026-12-12 09:14 UTC</dd>
+        <dt>Run (UTC)</dt><dd>2026-12-12 04:31:51 UTC</dd>
         <dt>Model (<code>model_version</code>)</dt><dd>b0_r7 (shipping, = APK mirage_v1_2.onnx) sha256:e0d4ff4b6c11</dd>
-        <dt>Clips</dt><dd>3 (3 scored, 0 errors)</dd>
-        <dt>Counts per label</dt><dd>It's AI: 1 · Partial AI: 1 · It's not AI: 1</dd>
+        <dt>Clips</dt><dd>3 (3 scored, 0 errors; non-PII synthetic test clips)</dd>
+        <dt>Counts per label</dt><dd>It's AI: 1 · Partial AI: 2 · It's not AI: 0</dd>
+        <dt>Evidence manifest</dt><dd>SHA-256 verified (7/7 artifacts passed; <code>results.csv</code> <code>sha256:4a1014335f43…</code>)</dd>
         <dt>Clip retention</dt><dd>Working copies are deleted right after processing; every clip is deleted within 25 hours of receipt.</dd>
       </dl>
     </section>
@@ -60,9 +65,9 @@
       <table class="sample-table">
         <thead><tr><th><code>clip_id</code></th><th><code>verdict</code> / <code>verdict_key</code></th><th><code>score</code></th><th><code>confidence</code></th><th><code>n_frames</code></th><th><code>sha256</code></th><th><code>scanned_at_utc</code></th><th><code>deletion_due_utc</code></th></tr></thead>
         <tbody>
-<tr><td data-l="clip_id"><code>3f9c2a71…</code></td><td data-l="verdict"><b>It's AI</b><br><code>synthetic</code></td><td data-l="score">0.9912</td><td data-l="confidence">0.9912</td><td data-l="n_frames">5</td><td data-l="sha256"><code>a41be0c9d27f…</code></td><td data-l="scanned_at_utc">2026-12-12 09:14:03 UTC</td><td data-l="deletion_due_utc">2026-12-13 09:14:03 UTC</td></tr>
-<tr><td data-l="clip_id"><code>b7e01d55…</code></td><td data-l="verdict"><b>Partial AI</b><br><code>inconclusive</code></td><td data-l="score">0.3615</td><td data-l="confidence">0.6385</td><td data-l="n_frames">5</td><td data-l="sha256"><code>5d0e8f17ac63…</code></td><td data-l="scanned_at_utc">2026-12-12 09:14:09 UTC</td><td data-l="deletion_due_utc">2026-12-13 09:14:09 UTC</td></tr>
-<tr><td data-l="clip_id"><code>e2a6d4f8…</code></td><td data-l="verdict"><b>It's not AI</b><br><code>real</code></td><td data-l="score">0.0459</td><td data-l="confidence">0.9541</td><td data-l="n_frames">5</td><td data-l="sha256"><code>9c72b3e5f018…</code></td><td data-l="scanned_at_utc">2026-12-12 09:14:15 UTC</td><td data-l="deletion_due_utc">2026-12-13 09:14:15 UTC</td></tr>
+<tr><td data-l="clip_id"><code>92694b3e…</code></td><td data-l="verdict"><b>Partial AI</b><br><code>inconclusive</code></td><td data-l="score">0.5730</td><td data-l="confidence">0.5730</td><td data-l="n_frames">5</td><td data-l="sha256"><code>554f2b5a732b…</code></td><td data-l="scanned_at_utc">2026-12-12 04:31:51 UTC</td><td data-l="deletion_due_utc">2026-12-13 04:31:51 UTC</td></tr>
+<tr><td data-l="clip_id"><code>5482a983…</code></td><td data-l="verdict"><b>Partial AI</b><br><code>inconclusive</code></td><td data-l="score">0.5351</td><td data-l="confidence">0.5351</td><td data-l="n_frames">5</td><td data-l="sha256"><code>a020c196ef7a…</code></td><td data-l="scanned_at_utc">2026-12-12 04:31:51 UTC</td><td data-l="deletion_due_utc">2026-12-13 04:31:51 UTC</td></tr>
+<tr><td data-l="clip_id"><code>1e309e7d…</code></td><td data-l="verdict"><b>It's AI</b><br><code>synthetic</code></td><td data-l="score">0.9993</td><td data-l="confidence">0.9993</td><td data-l="n_frames">5</td><td data-l="sha256"><code>cc82399e5260…</code></td><td data-l="scanned_at_utc">2026-12-12 04:31:52 UTC</td><td data-l="deletion_due_utc">2026-12-13 04:31:52 UTC</td></tr>
         </tbody>
       </table>
       </div>
